@@ -19,10 +19,10 @@ export default function ContactPage() {
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
-                        <a href="mailto:saksaud7411@gmail.com" className="group bg-[#111] p-8 rounded-2xl border border-white/5 hover:border-purple-500/30 transition-all">
+                        <a href="mailto:saksaud29@gmail.com" className="group bg-[#111] p-8 rounded-2xl border border-white/5 hover:border-purple-500/30 transition-all">
                             <Mail className="text-purple-500 mb-4" />
                             <h3 className="text-lg font-bold text-white mb-1">Email</h3>
-                            <p className="text-gray-400 group-hover:text-white transition-colors">saksaud7411@gmail.com</p>
+                            <p className="text-gray-400 group-hover:text-white transition-colors">saksaud29@gmail.com</p>
                         </a>
 
                         <a href="https://linkedin.com/in/saud-ali-khan-35b366191" target="_blank" className="group bg-[#111] p-8 rounded-2xl border border-white/5 hover:border-blue-500/30 transition-all">
@@ -31,11 +31,11 @@ export default function ContactPage() {
                             <p className="text-gray-400 group-hover:text-white transition-colors">Connect with me</p>
                         </a>
 
-                        <div className="bg-[#111] p-8 rounded-2xl border border-white/5">
+                        <a href="https://wa.me/917411091256" target="_blank" rel="noopener noreferrer" className="group bg-[#111] p-8 rounded-2xl border border-white/5 hover:border-green-500/30 transition-all">
                             <Phone className="text-green-500 mb-4" />
-                            <h3 className="text-lg font-bold text-white mb-1">Phone</h3>
-                            <p className="text-gray-400">+91 74110 91256</p>
-                        </div>
+                            <h3 className="text-lg font-bold text-white mb-1">WhatsApp</h3>
+                            <p className="text-gray-400 group-hover:text-white transition-colors">+91 74110 91256</p>
+                        </a>
 
                         <div className="bg-[#111] p-8 rounded-2xl border border-white/5">
                             <MapPin className="text-red-500 mb-4" />
