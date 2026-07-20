@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
 
-// Initialize Resend with API key
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Initialize Resend with API key (fallback prevents Vercel build crashes)
+const resend = new Resend(process.env.RESEND_API_KEY || 're_dummy');
 
 // Validation schema
 const contactSchema = z.object({
