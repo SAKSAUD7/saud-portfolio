@@ -1,4 +1,4 @@
-
+﻿
 export interface Project {
   id: string;
   title: string;
@@ -26,55 +26,330 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: "ninja-park",
-    title: "Booking & Management System",
-    shortDescription: "Built systems for session and party bookings, digital waivers, admin dashboards, analytics, and CMS-driven content.",
+    id: "spin-pin",
+    title: "SpinPin – Entertainment Venue Platform",
+    shortDescription: "Full-stack booking & management platform for SpinPin Leicester — the city's ultimate entertainment venue for roller skating, ten-pin bowling & arcade games. Features a 6-step booking wizard, party reservation flow, digital waivers, SumUp payments, admin CMS, and Azure deployment.",
     category: "Full Stack",
     links: {
-      live: "https://ninjapark-frontend.azurewebsites.net/",
+      live: "https://www.spinpin.uk/",
     },
-    tags: ["React", "Django", "PostgreSQL", "Azure", "Razorpay"],
-    fullDescription: `Ninja Inflatable Park is a comprehensive, production-grade booking and management platform designed for a large indoor amusement center. This full-stack application serves as the operational backbone of the business, unifying public-facing services with internal administration tools.
+    tags: ["Next.js", "Django", "Azure", "SumUp", "TypeScript"],
+    fullDescription: `SpinPin is Leicester's ultimate entertainment venue — roller skating, ten-pin bowling, and arcade games under one roof in Leicester City Centre. The platform is a production-grade, full-stack web application managing every touchpoint of the customer journey, from first visit to in-venue check-in, across two distinct surfaces: a public-facing booking website and an internal admin management portal.
 
-The platform solves complex operational challenges by digitizing the entire customer journey—from session booking and waiver signing to check-in and payments. It replaces manual paperwork with a streamlined digital workflow, significantly reducing queue times and administrative overhead.
+The system replaced a fragmented, manual booking process with a seamless, conversion-optimised digital experience capable of handling peak-season traffic, birthday parties, group bookings, and full GDPR/waiver compliance.
 
-Key architectural features include:
-• **Session Booking Engine:** Intelligent logic handling capacity management, time-slot allocation, and automated pricing based on guest counts and peak hours.
-• **Digital Waiver System:** A legally compliant waiver module allowing guests to sign digitally, with support for group waivers, age validation, and kiosk mode for on-site tablets.
-• **Admin Operations Portal:** A powerful dashboard providing real-time visibility into bookings, revenue metrics, and facility capacity. Staff can manage check-ins, verify waivers, and handle refunds instantly.
-• **Content Management System (CMS):** A custom-built CMS allowing non-technical managers to update pricing plans, safety guidelines, and marketing banners without developer intervention.
+---
 
-The system is built on a robust tech stack featuring a React frontend for a dynamic user experience and a Django/PostgreSQL backend for secure, reliable data processing. Integration with Razorpay ensures seamless transactions, while Azure cloud hosting provides scalability for high traffic during peak seasons schedules.`,
+**🌐 Surface 1: Public Website & Booking Platform**
+
+**Homepage & Marketing:**
+A vibrant, venue-branded homepage hero ("Welcome to Spin Pin") with three immediate CTAs — Book Tickets Now, Sign Waiver, and View Attractions — alongside a live location pin linking to Google Maps directions. A PWA install banner ("Install SpinPin App — Book faster & get exclusive offers!") surfaces on mobile, driving app engagement. The nav covers all key commercial pages: Home, Attractions, Parties, Pricing, Guidelines, Contact.
+
+**Attractions Page:**
+A dedicated 3-activity showcase (Roller Skating, Ten-Pin Bowling, Arcade) with a live, day-by-day opening hours bar displaying real-time open/closed status — including smart Leicester City Council bank holiday detection. Hours: Mon CLOSED · Tue–Fri 12:00–22:00 · Sat 12:00–23:00 · Sun 12:00–22:00. Each activity links directly into the booking flow.
+
+**6-Step Session Booking Wizard:**
+The core booking engine walks customers through a structured, linear flow:
+• **Step 1 – Activity Selection:** Choose between Roller Skating (Leicester's First Skating Rink, 90-min sessions, skate hire £2.95, from £9.95/person) and Ten-Pin Bowling (per-game pricing, automatic scoring, food & drinks at lane, from £9.95/person).
+• **Step 2 – Date & Time:** A smart calendar rendering available/unavailable dates based on real-time capacity, operating hours, and closure logic (bank holidays, private hires).
+• **Step 3 – Guests:** Guest count selection with per-head pricing calculation and group discount application.
+• **Step 4 – Details:** Customer contact information collection (name, email, phone).
+• **Step 5 – Waiver:** Inline digital waiver signing — GDPR-compliant, legally binding, with audit trail storage per booking.
+• **Step 6 – Summary & Payment:** Full booking summary with SumUp payment processing, VAT-inclusive pricing, and instant confirmation email via Azure Communication Services.
+
+**5-Step Party Booking Flow:**
+A dedicated party reservation wizard for birthday and group party packages:
+• **Step 1 – Details:** Party information (name, email, phone, birthday child's name & age, party date).
+• **Step 2 – Sign In:** Account authentication for returning customers.
+• **Step 3 – Participants:** Guest headcount for the party group.
+• **Step 4 – Payment:** Deposit payment (50% upfront — e.g. Base Package £250.00, deposit £125.00 due now, balance on the day). Includes: 60-minute skating, dedicated party room for 1 hour.
+• **Step 5 – Confirm:** Booking confirmation with automated email receipt.
+
+**My Account Portal:**
+Registered users access a personal account dashboard to view booking history, manage upcoming reservations, and track waiver status.
+
+---
+
+**⚙️ Surface 2: Admin Management Portal**
+A comprehensive, production-grade internal command centre — "Spin Pin Admin — Management Portal" — with 18+ dedicated module pages organised across 7 functional groups, accessed by role-authenticated admin users.
+
+**📊 Overview Group:**
+• **Dashboard:** Real-time venue operations snapshot — live booking counts, today's session capacity, revenue figures, and recent activity feed.
+• **Website Content (CMS Dashboard):** A full content management system managing 7 live SEO-active pages (Home: "Spin Pin – Leicester's Premier Entertainment Venue", About, Attractions, Pricing, Party Packages, Contact, Safety Guidelines — all with ACTIVE status indicators and their URL slugs). Also manages 4 Content Collections: Banners (homepage hero sliders), Logos (site branding), FAQs (Q&A page content), and Social Links (social media profiles) — all editable by non-technical staff without developer involvement.
+• **Contact Messages:** Inbox for all customer enquiries submitted via the public contact form, with read/unread tracking.
+
+**📅 Booking Management Group (8 sub-modules):**
+• **All Bookings:** A unified view of every booking across all activity types, searchable and filterable by date, status, activity, and customer.
+• **Calendar:** A full visual calendar interface showing session capacity utilisation, party reservations, and booking blocks across all time slots.
+• **Session Bookings — 🛼 Skating Bookings:** Filtered view of all roller skating session bookings with check-in management, capacity status, and booking details.
+• **Session Bookings — 🎳 Bowling Bookings:** Dedicated bowling lane booking management with lane assignment and group size tracking.
+• **Manual Session Booking:** Staff-side booking creation tool — allowing admin users to book sessions on behalf of walk-in customers or phone enquiries without going through the public flow.
+• **Session Booking History:** Full historical audit log of all past session bookings with status, payment, and waiver completion records.
+• **Party Bookings:** Management of all party reservations with deposit status, headcount, package selection, and upcoming party calendar view.
+• **Manual Party Booking:** Admin-initiated party reservation creation for phone or in-person enquiries.
+• **Party Booking History:** Complete historical record of all past party bookings with financial reconciliation data.
+
+**💳 Payments:** Full payment transaction ledger — all SumUp transactions with status (PENDING, CONFIRMED, REFUNDED), amounts, booking references, and webhook confirmation timestamps. Revenue summary with period filtering.
+
+**📨 Invitation Templates:** Manage reusable email invitation templates for party packages — customisable with dynamic fields (child's name, date, venue details) for automated guest invitation sending.
+
+**🚫 Booking Blocks:** Admin tool to block out time slots from public booking availability — for private hires, maintenance windows, or capacity holds — preventing overbooking without touching the database directly.
+
+**👥 Customers:** Full customer registry with booking history, waiver status, account details, and contact information per user.
+
+**📋 Waivers & Entries Group:**
+• **Waiver Submissions:** Database of all digitally signed waivers with timestamp, booking reference, IP address, and signer details — audit-ready for venue compliance and legal review.
+• **Free Entry Submissions:** Management of complimentary entry vouchers and free pass submissions, with redemption tracking.
+
+**🎟️ Promotions Group:**
+• **Vouchers:** Create, manage, and track discount vouchers and promotional codes — with usage limits, expiry dates, and redemption analytics.
+
+**📣 Marketing Group:**
+• **Campaigns:** Build and send targeted email marketing campaigns to customer segments — promoting new sessions, seasonal offers, and party packages.
+• **Templates:** Reusable email template library for marketing campaigns and transactional messages, built with dynamic content blocks.
+
+**⚙️ System Group:**
+• **Settings:** Global platform configuration — venue details, operating hours, payment gateway keys, email service configuration, and feature flags.
+• **Admin Users:** User management for the admin portal itself — create, edit, and deactivate admin accounts with role assignment (Admin, Manager, Staff).
+
+**Multi-Venue Architecture:** The admin sidebar also surfaces external venue links (Go Kids Go, Go Kids Play, Spin Pin) — indicating the platform is architected to support multi-venue operations under a unified admin system.
+
+---
+
+**📱 Surface 3: Mobile Application**
+A dedicated SpinPin mobile app surfaced via a PWA install prompt ("Install SpinPin App — Book faster & get exclusive offers!") on the public website. The app delivers the full booking experience optimised for mobile — activity selection, calendar booking, party reservations, digital waiver signing, and account management — all from a native app-like interface without requiring App Store distribution.
+
+---
+
+**🔧 Engineering Highlights:**
+• **Smart Calendar Engine:** Custom-built calendar logic integrating Leicester City Council bank holiday data (2025–2027) to accurately mark closures, preventing invalid bookings automatically.
+• **SumUp Webhook Pipeline:** Real-time payment status synchronisation via SumUp webhooks — booking status transitions from PENDING → CONFIRMED only on successful payment confirmation, preventing ghost bookings.
+• **Azure Infrastructure:** Full production deployment on Azure App Service with Blob Storage for media assets, GitHub Actions CI/CD pipeline, and environment-variable-driven configuration for zero-downtime updates.
+• **GDPR-Compliant Waiver System:** Digital waivers stored with timestamp, IP, and booking reference — legally compliant with UK consumer law requirements for physical activity venues.
+• **PWA-Ready Frontend:** Progressive Web App manifest enabling mobile install prompts, pushing repeat engagement without requiring App Store distribution.
+• **SSR + SEO:** Next.js 14 server-side rendering for all public pages with structured metadata, Open Graph, and sitemap generation — driving organic search visibility in Leicester entertainment searches.`,
     features: [
-      "Advanced Session & Party Booking Engine with Capacity Management",
-      "Legally Compliant Digital Waiver System with Kiosk Mode",
-      "Real-time Admin Dashboard for Operations & Revenue Tracking",
-      "Custom CMS for Dynamic Content & Pricing Management",
-      "Role-Based Access Control (Admin, Manager, Staff, Customer)",
-      "Secure Payment Processing via Razorpay",
-      "Automated Email Notifications & Marketing Module"
+      "6-Step Session Booking Wizard (Activity → Date → Guests → Details → Waiver → Payment)",
+      "5-Step Party Booking Flow with 50% Deposit & Balance-on-Day Logic",
+      "Smart Calendar with Bank Holiday & Booking Block Detection",
+      "SumUp Payment Gateway with Real-Time Webhook Synchronisation",
+      "GDPR-Compliant Digital Waiver System with Full Audit Trail",
+      "Live Opening Hours Bar with Day-by-Day Open/Closed Status",
+      "18+ Admin Portal Pages Across 7 Module Groups",
+      "CMS Dashboard: 7 Live Pages + 4 Content Collections (Banners, Logos, FAQs, Social Links)",
+      "Booking Management: Skating, Bowling, Parties, Manual Bookings, Calendar, Blocks",
+      "Payment Ledger with SumUp Transaction Status Tracking",
+      "Waiver Submissions & Free Entry Management",
+      "Email Marketing: Campaigns, Templates & Invitation Builder",
+      "Voucher & Promotions Management System",
+      "Customer Registry with Booking History & Waiver Status",
+      "Admin User Management with Role-Based Access (Admin, Manager, Staff)",
+      "Multi-Venue Architecture (Go Kids Go, Go Kids Play, Spin Pin)",
+      "PWA Mobile App with Full Booking & Waiver Capability",
+      "Azure Communication Services Email Automation",
+      "SSR-Powered SEO with Structured Metadata & Open Graph",
+      "GitHub Actions CI/CD on Azure App Service"
     ],
     techStack: {
-      frontend: ["React.js", "Tailwind CSS", "JavaScript"],
-      backend: ["Node.js", "Django", "RESTful APIs"],
-      database: ["PostgreSQL"],
-      other: ["Azure App Services", "Razorpay", "JWT Auth"]
+      frontend: ["Next.js 14", "TypeScript", "Tailwind CSS"],
+      backend: ["Django", "Django REST Framework", "Python"],
+      database: ["PostgreSQL", "Azure Blob Storage"],
+      other: ["Azure App Service", "SumUp API", "Azure Communication Services", "GitHub Actions CI/CD", "PWA"]
     },
-    roles: ["Full Stack Developer", "Database Architect", "Deployment Engineer"],
+    roles: ["Full Stack Developer", "System Architect", "Payment Integration Specialist", "Deployment Engineer"],
     images: {
-      main: "/images/gallery/Screenshot 2026-02-05 193653.png",
+      main: "/images/gallery/spinpin-main.png",
       gallery: [
-        "/images/gallery/Screenshot 2026-02-05 193736.png",
-        "/images/gallery/Screenshot 2026-02-05 193753.png",
-        "/images/gallery/Screenshot 2026-02-05 193818.png",
-        "/images/gallery/Screenshot 2026-02-05 193903.png",
-        "/images/gallery/Screenshot 2026-02-05 193915.png",
-        "/images/gallery/Screenshot 2026-02-05 194015.png",
-        "/images/gallery/Screenshot 2026-02-05 194035.png",
-        "/images/gallery/Screenshot 2026-02-06 031734.png",
-        "/images/gallery/Screenshot 2026-02-06 031744.png",
-        "/images/gallery/Screenshot 2026-02-06 031819.png",
-        "/images/gallery/Screenshot 2026-02-06 031838.png"
+        "/images/gallery/spinpin-attractions.png",
+        "/images/gallery/spinpin-booking-activity.png",
+        "/images/gallery/spinpin-booking-calendar.png",
+        "/images/gallery/spinpin-party.png",
+        "/images/gallery/spinpin-admin.png"
+      ]
+    }
+  },
+  {
+    id: "junkyard",
+    title: "JYNM – Junkyards Near Me",
+    shortDescription: "The #1 Junkyard & Auto Salvage Network in the U.S. — a multi-portal, full-stack SaaS platform with a public marketplace, vendor portal, superuser admin dashboard, and mobile app — connecting buyers with 6,567+ verified salvage yards across all 50 states.",
+    category: "Full Stack",
+    links: {},
+    tags: ["React", "Django", "PostgreSQL", "React Native", "SaaS", "Marketplace"],
+    fullDescription: `JYNM (Junkyards Near Me) is the #1 Junkyard & Auto Salvage Network in the United States — a production-grade, multi-portal SaaS platform engineered across four distinct surfaces: a public-facing marketplace, a vendor management portal, a superuser admin command centre, and a cross-platform mobile application.
+
+At its core, JYNM is a three-sided marketplace — connecting buyers (vehicle owners & mechanics), vendors (salvage yards & junkyards), and platform operators — all communicating through a shared Django REST API layer. With 6,567+ active verified vendors spanning all 50 states, 91 live ads, and a real-time lead pipeline, the platform operates at genuine commercial scale.
+
+---
+
+**🌐 Surface 1: Public Marketplace (Main Website)**
+The consumer-facing platform is engineered for speed, SEO, and conversion in the highly competitive auto salvage search market.
+• **Smart Vehicle Part Search:** A multi-step wizard (Make → Model → Year → Part) with city/ZIP proximity matching, instantly surfacing the nearest verified yards stocking the required part.
+• **Junkyard Directory:** A fully filterable, geographically searchable directory of 6,500+ verified salvage yards with ratings, star reviews, part counts (10,000+), discount badges (Up to 80% Off), and Featured/Top Rated tier badging.
+• **Browse by State:** Dedicated state-level landing pages for all 50 US states — a deliberate SEO architecture generating high-intent organic traffic from local salvage yard searches.
+• **Request Part Flow:** A persistent floating "Request Part" CTA enabling any visitor to submit a structured part request (Make, Model, Year, Part Number) directly into the lead pipeline without leaving the current page.
+• **Free Instant Quote:** A conversion-optimised entry flow for high-intent buyers, capturing leads and routing them to matched vendors automatically.
+• **The Junkyard Journal (Blog):** A content platform delivering expert salvage guides, part-pulling tips, and industry news — architected for SEO authority with structured article taxonomy and editor-curated "Editor's Picks".
+• **Sponsored Partner Integrations:** First-party ad slots surfacing sponsored partner listings (e.g. Quality Auto Parts) with priority placement and direct call CTAs.
+
+---
+
+**🏢 Surface 2: Vendor Portal**
+A dedicated self-service portal for the 6,500+ registered salvage yards and auto parts vendors on the platform.
+• **Vendor Onboarding & Profile Management:** Full registration, profile setup, business verification, and media upload — enabling vendors to establish a rich, searchable presence on the marketplace.
+• **Inventory Management:** Vendors can list and manage their parts inventory, set pricing tiers, and mark availability in real time.
+• **Lead Inbox:** A structured lead management interface where vendors receive, review, and respond to buyer part requests matched to their inventory and location.
+• **Ad & Featured Placement Management:** Self-service tools for vendors to purchase and manage featured listings, boosted visibility, and sponsored ad slots across the marketplace.
+• **Performance Analytics:** Vendor-level dashboards showing lead volume, response rates, profile views, and listing performance — giving vendors actionable data to optimise their presence.
+
+---
+
+**⚙️ Surface 3: Superuser Admin Dashboard**
+A comprehensive internal command centre for platform operators, managing all business logic, content, and vendor relationships.
+• **Live KPI Monitoring:** Real-time metrics across Total Leads (16), New Leads, Active Vendors (6,567), Total Vendors, Unread Messages (2), and Total Ads (91) — all with "Live data" badges confirming API-driven freshness.
+• **Lead Trend Analytics:** A 7-day rolling Leads Trend chart visualising daily submission volume, enabling operators to identify conversion spikes and optimise marketing spend.
+• **Leads by Type Breakdown:** A donut chart segmenting leads by submission category (e.g. Quality Auto Parts), enabling channel attribution and ROI analysis.
+• **Vendor Management:** Full CRUD control over vendor accounts, verification status, featured tier assignments, and account suspension — with a trusted vendor leaderboard showing top-performing yards.
+• **Full Sidebar Navigation:** Dedicated modules for Vendors, Leads, Vendor Leads, Ads, Website Pages, Knowledge Center, Users, and Yard Submissions — each a fully functional management interface.
+• **Full-Featured CMS Dashboard:** A dedicated "Website Content" manager giving the Content Manager role control over 8 live site pages (Home, About, Contact, Browse States, Vendors, FAQ, How It Works, Add A Yard) — all with real-time ACTIVE status indicators. Includes a "Seed Defaults" utility to instantly reset page content to baseline configuration without developer involvement.
+• **Knowledge Center:** Internal documentation and operator guides embedded directly into the admin UI.
+
+---
+
+**📱 Surface 4: Mobile Application**
+A cross-platform mobile app extending the marketplace to on-the-go buyers and field mechanics.
+• **Mobile-Optimised Search:** The full vehicle part search experience optimised for thumb navigation, with location detection for instant "near me" results.
+• **Yard Listings on Mobile:** Scrollable, card-based yard listings with tap-to-call, directions, and direct part request submission.
+• **Real-Time Lead Tracking:** Buyers can track the status of their submitted part requests and receive push notifications when vendors respond.
+
+---
+
+**🔧 Engineering Highlights:**
+• **Multi-Portal, Single API:** All four surfaces consume a unified Django REST Framework API with role-scoped endpoints — a single source of truth for all business logic and data.
+• **Role-Based Access Control:** Four distinct user roles (Buyer, Vendor, Admin, Superuser) with granular permission sets enforced at both the API and UI layers.
+• **Geographic Data Architecture:** US state and ZIP-code data integrated into the search engine, enabling sub-50ms proximity lookups across 6,500+ yard locations.
+• **Real-Time Data Pipeline:** Admin KPI cards marked "Live data" are powered by API polling / WebSocket connections, ensuring operators always see current platform health.
+• **SEO Architecture:** State landing pages, structured article metadata, and Open Graph integration built into the frontend routing — generating significant organic traffic without paid acquisition.`,
+    features: [
+      "Multi-Portal Platform: Marketplace + Vendor Portal + Admin Dashboard + Mobile App",
+      "6,567+ Verified Vendor Directory Across All 50 US States",
+      "Multi-Step Vehicle Part Search (Make, Model, Year, Part + ZIP Proximity)",
+      "Vendor Self-Service Portal: Onboarding, Inventory, Lead Inbox & Ad Management",
+      "Superuser Admin Dashboard with Live KPI Metrics & Lead Trend Analytics",
+      "Role-Based Access Control: Buyer, Vendor, Admin, Superuser",
+      "State-Level SEO Landing Pages for Organic Traffic",
+      "The Junkyard Journal — Content Platform with Editorial Curation",
+      "Sponsored Partner & Featured Ad Placement System",
+      "Real-Time Lead Pipeline with Notification & Attribution Tracking",
+      "Persistent 'Request Part' & 'Free Instant Quote' Lead Capture CTAs",
+      "Unified Django REST API Serving All Four Platform Surfaces"
+    ],
+    techStack: {
+      frontend: ["React.js", "JavaScript", "CSS3", "Responsive Design"],
+      backend: ["Django", "Django REST Framework", "Python"],
+      database: ["PostgreSQL", "MySQL"],
+      other: ["React Native (Mobile)", "Nginx", "Hostinger", "JWT Auth", "WebSockets", "REST APIs"]
+    },
+    roles: ["Full Stack Developer", "System Architect", "API Engineer", "Mobile Developer", "Deployment Engineer"],
+    images: {
+      main: "/images/gallery/junkyard-main.png",
+      gallery: [
+      "/images/gallery/junkyard-mobile.png",
+        "/images/gallery/junkyard-vendors.png",
+        "/images/gallery/junkyard-admin.png",
+        "/images/gallery/junkyard-cms.png",
+        "/images/gallery/junkyard-blog.png"
+      ]
+    }
+  },
+  {
+    id: "stravion",
+    title: "Stravion Construction Group",
+    shortDescription: "Premium corporate website for a UK luxury construction company — residential, commercial & structural builds — featuring a service showcase, project portfolio, and high-converting lead generation.",
+    category: "Frontend",
+    links: {
+      live: "https://stravion.co.uk/"
+    },
+    tags: ["Next.js", "TypeScript", "Luxury", "Corporate", "SEO"],
+    fullDescription: `Stravion Construction Group is a premium construction and project management company delivering high-quality, turnkey solutions across the United Kingdom — Midlands-based, UK-wide delivery. The brief was to build a digital presence as refined as the builds themselves, projecting trust, craftsmanship, and 15+ years of excellence to high-value residential and commercial clients.
+
+**Design Philosophy:**
+Built around a cinematic dark aesthetic with a gold-and-white typographic system, the site positions Stravion as a luxury authority in the UK construction market. Every section is intentional — from the dramatic hero ("Building Excellence. Delivering Confidence.") to the editorial project video gallery.
+
+**Core Platform Features:**
+• **Homepage Hero:** Full-screen cinematic section with dual CTAs ("View Projects" / "Get a Quote"), immediately establishing brand authority and driving conversion.
+• **About Section:** "Built For High-End Living & Commercial Excellence" — communicates the company's 15+ year track record with imagery of completed luxury interiors and commercial fit-outs.
+• **Our Process:** A structured 5-step transparency framework (Consultation → Planning → Design → Construction → Delivery) that builds client confidence and differentiates the brand from competitors.
+• **Project Videos Gallery:** A rich media showcase featuring categorised project videos (High-End Domestic, Commercial) — including luxury bathroom & wet rooms and commercial shopfront fit-outs — demonstrating real-world delivery quality.
+• **Lead Generation:** WhatsApp integration and a direct quote request flow, enabling high-intent prospects to connect instantly with the team.
+• **SEO & Performance:** Optimised metadata, Open Graph tags, and fast-loading static delivery for strong organic search visibility in competitive local construction queries.`,
+    features: [
+      "Cinematic Hero with Dual-CTA Conversion Design",
+      "5-Step Process Transparency Framework",
+      "Rich Project Video Gallery (Domestic & Commercial)",
+      "WhatsApp & Direct Quote Lead Generation",
+      "Luxury Brand Identity: Gold / Black / White System",
+      "About Section with 15+ Years Credibility Signals",
+      "SEO-Optimised with Structured Metadata & Open Graph",
+      "Fully Responsive Mobile-First Layout"
+    ],
+    techStack: {
+      frontend: ["Next.js", "TypeScript", "CSS3"],
+      other: ["Vercel", "SEO Optimization", "Open Graph", "WhatsApp API"]
+    },
+    roles: ["Frontend Developer", "UI/UX Designer"],
+    images: {
+      main: "/images/gallery/stravion-main.png",
+      gallery: [
+        "/images/gallery/stravion-about.png",
+        "/images/gallery/stravion-projects.png",
+        "/images/gallery/stravion-process.png"
+      ]
+    }
+  },
+  {
+    id: "360lms",
+    title: "360LMS – Enterprise Education OS",
+    shortDescription: "A multi-tenant, enterprise-grade Learning Management System built as a full Education Operating System with teacher studios, live class scheduling, AI-ready architecture, and white-label SaaS capabilities.",
+    category: "Full Stack",
+    links: {},
+    tags: ["Next.js", "Django", "PostgreSQL", "Multi-Tenant", "SaaS"],
+    fullDescription: `360LMS is an ambitious, production-ready Education Operating System designed to replace traditional LMS platforms with a modern, multi-tenant SaaS architecture. Inspired by elite platforms like Canvas and Google Classroom, it provides institutions with a fully integrated digital campus.
+
+**Platform Vision:**
+The system is architected to serve three distinct user roles — Administrators, Teachers, and Students — each with dedicated, purpose-built interfaces that reflect their unique workflows and responsibilities.
+
+**Core Modules:**
+• **Teacher Studio:** A full-featured course creation environment with drag-and-drop content organization, lesson sequencing, multimedia attachments, and live class scheduling via integrated video conferencing hooks.
+• **Student Dashboard:** A personalized learning hub showing enrolled courses, upcoming live sessions, assignment deadlines, progress tracking, and grade history — all updated in real-time.
+• **Assessment Manager:** A comprehensive assessment engine supporting multiple question types (MCQ, essay, file upload), automated grading for objective questions, and detailed analytics per assessment.
+• **Live Class Management:** Scheduling and hosting of live sessions with calendar integration, real-time enrollment confirmation, and post-session recording management.
+• **Multi-Tenant Architecture:** White-label support allowing institutions to operate independent, branded instances of the platform from a single codebase deployment.
+• **Admin Super-Panel:** System-wide analytics, user management, course auditing, and subscription billing controls for platform operators.
+
+The platform is built with a linear, Notion-inspired UI philosophy — every interaction is intentional, fast, and frictionless.`,
+    features: [
+      "Multi-Tenant White-Label SaaS Architecture",
+      "Teacher Studio with Drag-and-Drop Course Builder",
+      "Live Class Scheduling & Video Conferencing Integration",
+      "AI-Ready Assessment Engine with Auto-Grading",
+      "Student Progress Tracking & Grade Analytics",
+      "Role-Based Access: Admin, Teacher, Student",
+      "Real-Time Notifications & Enrollment System",
+      "Admin Super-Panel with Platform-Wide Analytics"
+    ],
+    techStack: {
+      frontend: ["Next.js 14", "TypeScript", "Tailwind CSS", "Framer Motion"],
+      backend: ["Django", "Django REST Framework", "Python"],
+      database: ["PostgreSQL", "Redis"],
+      other: ["JWT Auth", "WebSockets", "AWS S3", "Vercel"]
+    },
+    roles: ["Full Stack Developer", "System Architect", "UI/UX Engineer"],
+    images: {
+      main: "/images/gallery/360lms-main.png",
+      gallery: [
+        "/images/gallery/360lms-teacher.png",
+        "/images/gallery/360lms-student.png",
+        "/images/gallery/360lms-admin.png"
       ]
     }
   },
@@ -382,336 +657,6 @@ The responsive UI ensures a consistent, high-quality experience whether the user
     images: {
       main: "/images/gallery/Screenshot 2026-02-05 203534.png",
       gallery: []
-    }
-  },
-  {
-    id: "spin-pin",
-    title: "SpinPin – Entertainment Venue Platform",
-    shortDescription: "Full-stack booking & management platform for SpinPin Leicester — the city's ultimate entertainment venue for roller skating, ten-pin bowling & arcade games. Features a 6-step booking wizard, party reservation flow, digital waivers, SumUp payments, admin CMS, and Azure deployment.",
-    category: "Full Stack",
-    links: {
-      live: "https://www.spinpin.uk/",
-    },
-    tags: ["Next.js", "Django", "Azure", "SumUp", "TypeScript"],
-    fullDescription: `SpinPin is Leicester's ultimate entertainment venue — roller skating, ten-pin bowling, and arcade games under one roof in Leicester City Centre. The platform is a production-grade, full-stack web application managing every touchpoint of the customer journey, from first visit to in-venue check-in, across two distinct surfaces: a public-facing booking website and an internal admin management portal.
-
-The system replaced a fragmented, manual booking process with a seamless, conversion-optimised digital experience capable of handling peak-season traffic, birthday parties, group bookings, and full GDPR/waiver compliance.
-
----
-
-**🌐 Surface 1: Public Website & Booking Platform**
-
-**Homepage & Marketing:**
-A vibrant, venue-branded homepage hero ("Welcome to Spin Pin") with three immediate CTAs — Book Tickets Now, Sign Waiver, and View Attractions — alongside a live location pin linking to Google Maps directions. A PWA install banner ("Install SpinPin App — Book faster & get exclusive offers!") surfaces on mobile, driving app engagement. The nav covers all key commercial pages: Home, Attractions, Parties, Pricing, Guidelines, Contact.
-
-**Attractions Page:**
-A dedicated 3-activity showcase (Roller Skating, Ten-Pin Bowling, Arcade) with a live, day-by-day opening hours bar displaying real-time open/closed status — including smart Leicester City Council bank holiday detection. Hours: Mon CLOSED · Tue–Fri 12:00–22:00 · Sat 12:00–23:00 · Sun 12:00–22:00. Each activity links directly into the booking flow.
-
-**6-Step Session Booking Wizard:**
-The core booking engine walks customers through a structured, linear flow:
-• **Step 1 – Activity Selection:** Choose between Roller Skating (Leicester's First Skating Rink, 90-min sessions, skate hire £2.95, from £9.95/person) and Ten-Pin Bowling (per-game pricing, automatic scoring, food & drinks at lane, from £9.95/person).
-• **Step 2 – Date & Time:** A smart calendar rendering available/unavailable dates based on real-time capacity, operating hours, and closure logic (bank holidays, private hires).
-• **Step 3 – Guests:** Guest count selection with per-head pricing calculation and group discount application.
-• **Step 4 – Details:** Customer contact information collection (name, email, phone).
-• **Step 5 – Waiver:** Inline digital waiver signing — GDPR-compliant, legally binding, with audit trail storage per booking.
-• **Step 6 – Summary & Payment:** Full booking summary with SumUp payment processing, VAT-inclusive pricing, and instant confirmation email via Azure Communication Services.
-
-**5-Step Party Booking Flow:**
-A dedicated party reservation wizard for birthday and group party packages:
-• **Step 1 – Details:** Party information (name, email, phone, birthday child's name & age, party date).
-• **Step 2 – Sign In:** Account authentication for returning customers.
-• **Step 3 – Participants:** Guest headcount for the party group.
-• **Step 4 – Payment:** Deposit payment (50% upfront — e.g. Base Package £250.00, deposit £125.00 due now, balance on the day). Includes: 60-minute skating, dedicated party room for 1 hour.
-• **Step 5 – Confirm:** Booking confirmation with automated email receipt.
-
-**My Account Portal:**
-Registered users access a personal account dashboard to view booking history, manage upcoming reservations, and track waiver status.
-
----
-
-**⚙️ Surface 2: Admin Management Portal**
-A comprehensive, production-grade internal command centre — "Spin Pin Admin — Management Portal" — with 18+ dedicated module pages organised across 7 functional groups, accessed by role-authenticated admin users.
-
-**📊 Overview Group:**
-• **Dashboard:** Real-time venue operations snapshot — live booking counts, today's session capacity, revenue figures, and recent activity feed.
-• **Website Content (CMS Dashboard):** A full content management system managing 7 live SEO-active pages (Home: "Spin Pin – Leicester's Premier Entertainment Venue", About, Attractions, Pricing, Party Packages, Contact, Safety Guidelines — all with ACTIVE status indicators and their URL slugs). Also manages 4 Content Collections: Banners (homepage hero sliders), Logos (site branding), FAQs (Q&A page content), and Social Links (social media profiles) — all editable by non-technical staff without developer involvement.
-• **Contact Messages:** Inbox for all customer enquiries submitted via the public contact form, with read/unread tracking.
-
-**📅 Booking Management Group (8 sub-modules):**
-• **All Bookings:** A unified view of every booking across all activity types, searchable and filterable by date, status, activity, and customer.
-• **Calendar:** A full visual calendar interface showing session capacity utilisation, party reservations, and booking blocks across all time slots.
-• **Session Bookings — 🛼 Skating Bookings:** Filtered view of all roller skating session bookings with check-in management, capacity status, and booking details.
-• **Session Bookings — 🎳 Bowling Bookings:** Dedicated bowling lane booking management with lane assignment and group size tracking.
-• **Manual Session Booking:** Staff-side booking creation tool — allowing admin users to book sessions on behalf of walk-in customers or phone enquiries without going through the public flow.
-• **Session Booking History:** Full historical audit log of all past session bookings with status, payment, and waiver completion records.
-• **Party Bookings:** Management of all party reservations with deposit status, headcount, package selection, and upcoming party calendar view.
-• **Manual Party Booking:** Admin-initiated party reservation creation for phone or in-person enquiries.
-• **Party Booking History:** Complete historical record of all past party bookings with financial reconciliation data.
-
-**💳 Payments:** Full payment transaction ledger — all SumUp transactions with status (PENDING, CONFIRMED, REFUNDED), amounts, booking references, and webhook confirmation timestamps. Revenue summary with period filtering.
-
-**📨 Invitation Templates:** Manage reusable email invitation templates for party packages — customisable with dynamic fields (child's name, date, venue details) for automated guest invitation sending.
-
-**🚫 Booking Blocks:** Admin tool to block out time slots from public booking availability — for private hires, maintenance windows, or capacity holds — preventing overbooking without touching the database directly.
-
-**👥 Customers:** Full customer registry with booking history, waiver status, account details, and contact information per user.
-
-**📋 Waivers & Entries Group:**
-• **Waiver Submissions:** Database of all digitally signed waivers with timestamp, booking reference, IP address, and signer details — audit-ready for venue compliance and legal review.
-• **Free Entry Submissions:** Management of complimentary entry vouchers and free pass submissions, with redemption tracking.
-
-**🎟️ Promotions Group:**
-• **Vouchers:** Create, manage, and track discount vouchers and promotional codes — with usage limits, expiry dates, and redemption analytics.
-
-**📣 Marketing Group:**
-• **Campaigns:** Build and send targeted email marketing campaigns to customer segments — promoting new sessions, seasonal offers, and party packages.
-• **Templates:** Reusable email template library for marketing campaigns and transactional messages, built with dynamic content blocks.
-
-**⚙️ System Group:**
-• **Settings:** Global platform configuration — venue details, operating hours, payment gateway keys, email service configuration, and feature flags.
-• **Admin Users:** User management for the admin portal itself — create, edit, and deactivate admin accounts with role assignment (Admin, Manager, Staff).
-
-**Multi-Venue Architecture:** The admin sidebar also surfaces external venue links (Go Kids Go, Go Kids Play, Spin Pin) — indicating the platform is architected to support multi-venue operations under a unified admin system.
-
----
-
-**📱 Surface 3: Mobile Application**
-A dedicated SpinPin mobile app surfaced via a PWA install prompt ("Install SpinPin App — Book faster & get exclusive offers!") on the public website. The app delivers the full booking experience optimised for mobile — activity selection, calendar booking, party reservations, digital waiver signing, and account management — all from a native app-like interface without requiring App Store distribution.
-
----
-
-**🔧 Engineering Highlights:**
-• **Smart Calendar Engine:** Custom-built calendar logic integrating Leicester City Council bank holiday data (2025–2027) to accurately mark closures, preventing invalid bookings automatically.
-• **SumUp Webhook Pipeline:** Real-time payment status synchronisation via SumUp webhooks — booking status transitions from PENDING → CONFIRMED only on successful payment confirmation, preventing ghost bookings.
-• **Azure Infrastructure:** Full production deployment on Azure App Service with Blob Storage for media assets, GitHub Actions CI/CD pipeline, and environment-variable-driven configuration for zero-downtime updates.
-• **GDPR-Compliant Waiver System:** Digital waivers stored with timestamp, IP, and booking reference — legally compliant with UK consumer law requirements for physical activity venues.
-• **PWA-Ready Frontend:** Progressive Web App manifest enabling mobile install prompts, pushing repeat engagement without requiring App Store distribution.
-• **SSR + SEO:** Next.js 14 server-side rendering for all public pages with structured metadata, Open Graph, and sitemap generation — driving organic search visibility in Leicester entertainment searches.`,
-    features: [
-      "6-Step Session Booking Wizard (Activity → Date → Guests → Details → Waiver → Payment)",
-      "5-Step Party Booking Flow with 50% Deposit & Balance-on-Day Logic",
-      "Smart Calendar with Bank Holiday & Booking Block Detection",
-      "SumUp Payment Gateway with Real-Time Webhook Synchronisation",
-      "GDPR-Compliant Digital Waiver System with Full Audit Trail",
-      "Live Opening Hours Bar with Day-by-Day Open/Closed Status",
-      "18+ Admin Portal Pages Across 7 Module Groups",
-      "CMS Dashboard: 7 Live Pages + 4 Content Collections (Banners, Logos, FAQs, Social Links)",
-      "Booking Management: Skating, Bowling, Parties, Manual Bookings, Calendar, Blocks",
-      "Payment Ledger with SumUp Transaction Status Tracking",
-      "Waiver Submissions & Free Entry Management",
-      "Email Marketing: Campaigns, Templates & Invitation Builder",
-      "Voucher & Promotions Management System",
-      "Customer Registry with Booking History & Waiver Status",
-      "Admin User Management with Role-Based Access (Admin, Manager, Staff)",
-      "Multi-Venue Architecture (Go Kids Go, Go Kids Play, Spin Pin)",
-      "PWA Mobile App with Full Booking & Waiver Capability",
-      "Azure Communication Services Email Automation",
-      "SSR-Powered SEO with Structured Metadata & Open Graph",
-      "GitHub Actions CI/CD on Azure App Service"
-    ],
-    techStack: {
-      frontend: ["Next.js 14", "TypeScript", "Tailwind CSS"],
-      backend: ["Django", "Django REST Framework", "Python"],
-      database: ["PostgreSQL", "Azure Blob Storage"],
-      other: ["Azure App Service", "SumUp API", "Azure Communication Services", "GitHub Actions CI/CD", "PWA"]
-    },
-    roles: ["Full Stack Developer", "System Architect", "Payment Integration Specialist", "Deployment Engineer"],
-    images: {
-      main: "/images/gallery/spinpin-main.png",
-      gallery: [
-        "/images/gallery/spinpin-attractions.png",
-        "/images/gallery/spinpin-booking-activity.png",
-        "/images/gallery/spinpin-booking-calendar.png",
-        "/images/gallery/spinpin-party.png",
-        "/images/gallery/spinpin-admin.png"
-      ]
-    }
-  },
-
-  {
-    id: "360lms",
-    title: "360LMS – Enterprise Education OS",
-    shortDescription: "A multi-tenant, enterprise-grade Learning Management System built as a full Education Operating System with teacher studios, live class scheduling, AI-ready architecture, and white-label SaaS capabilities.",
-    category: "Full Stack",
-    links: {},
-    tags: ["Next.js", "Django", "PostgreSQL", "Multi-Tenant", "SaaS"],
-    fullDescription: `360LMS is an ambitious, production-ready Education Operating System designed to replace traditional LMS platforms with a modern, multi-tenant SaaS architecture. Inspired by elite platforms like Canvas and Google Classroom, it provides institutions with a fully integrated digital campus.
-
-**Platform Vision:**
-The system is architected to serve three distinct user roles — Administrators, Teachers, and Students — each with dedicated, purpose-built interfaces that reflect their unique workflows and responsibilities.
-
-**Core Modules:**
-• **Teacher Studio:** A full-featured course creation environment with drag-and-drop content organization, lesson sequencing, multimedia attachments, and live class scheduling via integrated video conferencing hooks.
-• **Student Dashboard:** A personalized learning hub showing enrolled courses, upcoming live sessions, assignment deadlines, progress tracking, and grade history — all updated in real-time.
-• **Assessment Manager:** A comprehensive assessment engine supporting multiple question types (MCQ, essay, file upload), automated grading for objective questions, and detailed analytics per assessment.
-• **Live Class Management:** Scheduling and hosting of live sessions with calendar integration, real-time enrollment confirmation, and post-session recording management.
-• **Multi-Tenant Architecture:** White-label support allowing institutions to operate independent, branded instances of the platform from a single codebase deployment.
-• **Admin Super-Panel:** System-wide analytics, user management, course auditing, and subscription billing controls for platform operators.
-
-The platform is built with a linear, Notion-inspired UI philosophy — every interaction is intentional, fast, and frictionless.`,
-    features: [
-      "Multi-Tenant White-Label SaaS Architecture",
-      "Teacher Studio with Drag-and-Drop Course Builder",
-      "Live Class Scheduling & Video Conferencing Integration",
-      "AI-Ready Assessment Engine with Auto-Grading",
-      "Student Progress Tracking & Grade Analytics",
-      "Role-Based Access: Admin, Teacher, Student",
-      "Real-Time Notifications & Enrollment System",
-      "Admin Super-Panel with Platform-Wide Analytics"
-    ],
-    techStack: {
-      frontend: ["Next.js 14", "TypeScript", "Tailwind CSS", "Framer Motion"],
-      backend: ["Django", "Django REST Framework", "Python"],
-      database: ["PostgreSQL", "Redis"],
-      other: ["JWT Auth", "WebSockets", "AWS S3", "Vercel"]
-    },
-    roles: ["Full Stack Developer", "System Architect", "UI/UX Engineer"],
-    images: {
-      main: "/images/gallery/360lms-main.png",
-      gallery: [
-        "/images/gallery/360lms-teacher.png",
-        "/images/gallery/360lms-student.png",
-        "/images/gallery/360lms-admin.png"
-      ]
-    }
-  },
-  {
-    id: "junkyard",
-    title: "JYNM – Junkyards Near Me",
-    shortDescription: "The #1 Junkyard & Auto Salvage Network in the U.S. — a multi-portal, full-stack SaaS platform with a public marketplace, vendor portal, superuser admin dashboard, and mobile app — connecting buyers with 6,567+ verified salvage yards across all 50 states.",
-    category: "Full Stack",
-    links: {},
-    tags: ["React", "Django", "PostgreSQL", "React Native", "SaaS", "Marketplace"],
-    fullDescription: `JYNM (Junkyards Near Me) is the #1 Junkyard & Auto Salvage Network in the United States — a production-grade, multi-portal SaaS platform engineered across four distinct surfaces: a public-facing marketplace, a vendor management portal, a superuser admin command centre, and a cross-platform mobile application.
-
-At its core, JYNM is a three-sided marketplace — connecting buyers (vehicle owners & mechanics), vendors (salvage yards & junkyards), and platform operators — all communicating through a shared Django REST API layer. With 6,567+ active verified vendors spanning all 50 states, 91 live ads, and a real-time lead pipeline, the platform operates at genuine commercial scale.
-
----
-
-**🌐 Surface 1: Public Marketplace (Main Website)**
-The consumer-facing platform is engineered for speed, SEO, and conversion in the highly competitive auto salvage search market.
-• **Smart Vehicle Part Search:** A multi-step wizard (Make → Model → Year → Part) with city/ZIP proximity matching, instantly surfacing the nearest verified yards stocking the required part.
-• **Junkyard Directory:** A fully filterable, geographically searchable directory of 6,500+ verified salvage yards with ratings, star reviews, part counts (10,000+), discount badges (Up to 80% Off), and Featured/Top Rated tier badging.
-• **Browse by State:** Dedicated state-level landing pages for all 50 US states — a deliberate SEO architecture generating high-intent organic traffic from local salvage yard searches.
-• **Request Part Flow:** A persistent floating "Request Part" CTA enabling any visitor to submit a structured part request (Make, Model, Year, Part Number) directly into the lead pipeline without leaving the current page.
-• **Free Instant Quote:** A conversion-optimised entry flow for high-intent buyers, capturing leads and routing them to matched vendors automatically.
-• **The Junkyard Journal (Blog):** A content platform delivering expert salvage guides, part-pulling tips, and industry news — architected for SEO authority with structured article taxonomy and editor-curated "Editor's Picks".
-• **Sponsored Partner Integrations:** First-party ad slots surfacing sponsored partner listings (e.g. Quality Auto Parts) with priority placement and direct call CTAs.
-
----
-
-**🏢 Surface 2: Vendor Portal**
-A dedicated self-service portal for the 6,500+ registered salvage yards and auto parts vendors on the platform.
-• **Vendor Onboarding & Profile Management:** Full registration, profile setup, business verification, and media upload — enabling vendors to establish a rich, searchable presence on the marketplace.
-• **Inventory Management:** Vendors can list and manage their parts inventory, set pricing tiers, and mark availability in real time.
-• **Lead Inbox:** A structured lead management interface where vendors receive, review, and respond to buyer part requests matched to their inventory and location.
-• **Ad & Featured Placement Management:** Self-service tools for vendors to purchase and manage featured listings, boosted visibility, and sponsored ad slots across the marketplace.
-• **Performance Analytics:** Vendor-level dashboards showing lead volume, response rates, profile views, and listing performance — giving vendors actionable data to optimise their presence.
-
----
-
-**⚙️ Surface 3: Superuser Admin Dashboard**
-A comprehensive internal command centre for platform operators, managing all business logic, content, and vendor relationships.
-• **Live KPI Monitoring:** Real-time metrics across Total Leads (16), New Leads, Active Vendors (6,567), Total Vendors, Unread Messages (2), and Total Ads (91) — all with "Live data" badges confirming API-driven freshness.
-• **Lead Trend Analytics:** A 7-day rolling Leads Trend chart visualising daily submission volume, enabling operators to identify conversion spikes and optimise marketing spend.
-• **Leads by Type Breakdown:** A donut chart segmenting leads by submission category (e.g. Quality Auto Parts), enabling channel attribution and ROI analysis.
-• **Vendor Management:** Full CRUD control over vendor accounts, verification status, featured tier assignments, and account suspension — with a trusted vendor leaderboard showing top-performing yards.
-• **Full Sidebar Navigation:** Dedicated modules for Vendors, Leads, Vendor Leads, Ads, Website Pages, Knowledge Center, Users, and Yard Submissions — each a fully functional management interface.
-• **Full-Featured CMS Dashboard:** A dedicated "Website Content" manager giving the Content Manager role control over 8 live site pages (Home, About, Contact, Browse States, Vendors, FAQ, How It Works, Add A Yard) — all with real-time ACTIVE status indicators. Includes a "Seed Defaults" utility to instantly reset page content to baseline configuration without developer involvement.
-• **Knowledge Center:** Internal documentation and operator guides embedded directly into the admin UI.
-
----
-
-**📱 Surface 4: Mobile Application**
-A cross-platform mobile app extending the marketplace to on-the-go buyers and field mechanics.
-• **Mobile-Optimised Search:** The full vehicle part search experience optimised for thumb navigation, with location detection for instant "near me" results.
-• **Yard Listings on Mobile:** Scrollable, card-based yard listings with tap-to-call, directions, and direct part request submission.
-• **Real-Time Lead Tracking:** Buyers can track the status of their submitted part requests and receive push notifications when vendors respond.
-
----
-
-**🔧 Engineering Highlights:**
-• **Multi-Portal, Single API:** All four surfaces consume a unified Django REST Framework API with role-scoped endpoints — a single source of truth for all business logic and data.
-• **Role-Based Access Control:** Four distinct user roles (Buyer, Vendor, Admin, Superuser) with granular permission sets enforced at both the API and UI layers.
-• **Geographic Data Architecture:** US state and ZIP-code data integrated into the search engine, enabling sub-50ms proximity lookups across 6,500+ yard locations.
-• **Real-Time Data Pipeline:** Admin KPI cards marked "Live data" are powered by API polling / WebSocket connections, ensuring operators always see current platform health.
-• **SEO Architecture:** State landing pages, structured article metadata, and Open Graph integration built into the frontend routing — generating significant organic traffic without paid acquisition.`,
-    features: [
-      "Multi-Portal Platform: Marketplace + Vendor Portal + Admin Dashboard + Mobile App",
-      "6,567+ Verified Vendor Directory Across All 50 US States",
-      "Multi-Step Vehicle Part Search (Make, Model, Year, Part + ZIP Proximity)",
-      "Vendor Self-Service Portal: Onboarding, Inventory, Lead Inbox & Ad Management",
-      "Superuser Admin Dashboard with Live KPI Metrics & Lead Trend Analytics",
-      "Role-Based Access Control: Buyer, Vendor, Admin, Superuser",
-      "State-Level SEO Landing Pages for Organic Traffic",
-      "The Junkyard Journal — Content Platform with Editorial Curation",
-      "Sponsored Partner & Featured Ad Placement System",
-      "Real-Time Lead Pipeline with Notification & Attribution Tracking",
-      "Persistent 'Request Part' & 'Free Instant Quote' Lead Capture CTAs",
-      "Unified Django REST API Serving All Four Platform Surfaces"
-    ],
-    techStack: {
-      frontend: ["React.js", "JavaScript", "CSS3", "Responsive Design"],
-      backend: ["Django", "Django REST Framework", "Python"],
-      database: ["PostgreSQL", "MySQL"],
-      other: ["React Native (Mobile)", "Nginx", "Hostinger", "JWT Auth", "WebSockets", "REST APIs"]
-    },
-    roles: ["Full Stack Developer", "System Architect", "API Engineer", "Mobile Developer", "Deployment Engineer"],
-    images: {
-      main: "/images/gallery/junkyard-main.png",
-      gallery: [
-      "/images/gallery/junkyard-mobile.png",
-        "/images/gallery/junkyard-vendors.png",
-        "/images/gallery/junkyard-admin.png",
-        "/images/gallery/junkyard-cms.png",
-        "/images/gallery/junkyard-blog.png"
-      ]
-    }
-  },
-
-  {
-    id: "stravion",
-    title: "Stravion Construction Group",
-    shortDescription: "Premium corporate website for a UK luxury construction company — residential, commercial & structural builds — featuring a service showcase, project portfolio, and high-converting lead generation.",
-    category: "Frontend",
-    links: {
-      live: "https://stravion.co.uk/"
-    },
-    tags: ["Next.js", "TypeScript", "Luxury", "Corporate", "SEO"],
-    fullDescription: `Stravion Construction Group is a premium construction and project management company delivering high-quality, turnkey solutions across the United Kingdom — Midlands-based, UK-wide delivery. The brief was to build a digital presence as refined as the builds themselves, projecting trust, craftsmanship, and 15+ years of excellence to high-value residential and commercial clients.
-
-**Design Philosophy:**
-Built around a cinematic dark aesthetic with a gold-and-white typographic system, the site positions Stravion as a luxury authority in the UK construction market. Every section is intentional — from the dramatic hero ("Building Excellence. Delivering Confidence.") to the editorial project video gallery.
-
-**Core Platform Features:**
-• **Homepage Hero:** Full-screen cinematic section with dual CTAs ("View Projects" / "Get a Quote"), immediately establishing brand authority and driving conversion.
-• **About Section:** "Built For High-End Living & Commercial Excellence" — communicates the company's 15+ year track record with imagery of completed luxury interiors and commercial fit-outs.
-• **Our Process:** A structured 5-step transparency framework (Consultation → Planning → Design → Construction → Delivery) that builds client confidence and differentiates the brand from competitors.
-• **Project Videos Gallery:** A rich media showcase featuring categorised project videos (High-End Domestic, Commercial) — including luxury bathroom & wet rooms and commercial shopfront fit-outs — demonstrating real-world delivery quality.
-• **Lead Generation:** WhatsApp integration and a direct quote request flow, enabling high-intent prospects to connect instantly with the team.
-• **SEO & Performance:** Optimised metadata, Open Graph tags, and fast-loading static delivery for strong organic search visibility in competitive local construction queries.`,
-    features: [
-      "Cinematic Hero with Dual-CTA Conversion Design",
-      "5-Step Process Transparency Framework",
-      "Rich Project Video Gallery (Domestic & Commercial)",
-      "WhatsApp & Direct Quote Lead Generation",
-      "Luxury Brand Identity: Gold / Black / White System",
-      "About Section with 15+ Years Credibility Signals",
-      "SEO-Optimised with Structured Metadata & Open Graph",
-      "Fully Responsive Mobile-First Layout"
-    ],
-    techStack: {
-      frontend: ["Next.js", "TypeScript", "CSS3"],
-      other: ["Vercel", "SEO Optimization", "Open Graph", "WhatsApp API"]
-    },
-    roles: ["Frontend Developer", "UI/UX Designer"],
-    images: {
-      main: "/images/gallery/stravion-main.png",
-      gallery: [
-        "/images/gallery/stravion-about.png",
-        "/images/gallery/stravion-projects.png",
-        "/images/gallery/stravion-process.png"
-      ]
     }
   },
   {
