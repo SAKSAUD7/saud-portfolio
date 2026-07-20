@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Home, User, Briefcase, Code, FolderOpen, Mail } from "lucide-react";
 import { useState, useEffect } from "react";
+import Link from "next/link";
 
 const navItems = [
     { icon: Home, label: "Home", href: "#home" },
@@ -10,7 +11,7 @@ const navItems = [
     { icon: Briefcase, label: "Experience", href: "#experience" },
     { icon: Code, label: "Skills", href: "#skills" },
     { icon: FolderOpen, label: "Projects", href: "#projects" },
-    { icon: Mail, label: "Contact", href: "#contact" },
+    { icon: Mail, label: "Contact", href: "/contact", isRoute: true },
 ];
 
 export default function VerticalNav() {
@@ -37,10 +38,14 @@ export default function VerticalNav() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    const handleClick = (href: string) => {
-        const element = document.getElementById(href.substring(1));
-        if (element) {
-            element.scrollIntoView({ behavior: "smooth" });
+    const handleClick = (href: string, isRoute?: boolean) => {
+        if (isRoute) {
+            window.location.href = href;
+        } else {
+            const element = document.getElementById(href.substring(1));
+            if (element) {
+                element.scrollIntoView({ behavior: "smooth" });
+            }
         }
     };
 
@@ -62,10 +67,10 @@ export default function VerticalNav() {
                             return (
                                 <motion.button
                                     key={item.href}
-                                    onClick={() => handleClick(item.href)}
+                                    onClick={() => handleClick(item.href, item.isRoute)}
                                     className={`group relative w-12 h-12 rounded-xl flex items-center justify-center transition-all ${isActive
-                                            ? "bg-gradient-to-r from-purple-500 to-blue-500 shadow-lg shadow-purple-500/50"
-                                            : "bg-white/5 hover:bg-white/10"
+                                        ? "bg-gradient-to-r from-purple-500 to-blue-500 shadow-lg shadow-purple-500/50"
+                                        : "bg-white/5 hover:bg-white/10"
                                         }`}
                                     whileHover={{ scale: 1.1 }}
                                     whileTap={{ scale: 0.95 }}
@@ -102,7 +107,7 @@ export default function VerticalNav() {
                         return (
                             <button
                                 key={item.href}
-                                onClick={() => handleClick(item.href)}
+                                onClick={() => handleClick(item.href, item.isRoute)}
                                 className={`flex flex-col items-center gap-1 transition-all ${isActive ? "text-blue-400" : "text-gray-400"
                                     }`}
                             >
