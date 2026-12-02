@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import ImageLightbox from "@/components/ui/ImageLightbox";
+import RichText from "@/components/ui/RichText";
 import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/ui/Footer";
 import Link from "next/link";
@@ -142,9 +143,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
                         {/* Overview */}
                         <div>
                             <h2 className="text-2xl font-bold font-outfit mb-6 border-l-4 border-purple-500 pl-4">Project Overview</h2>
-                            <p className="text-gray-300 leading-relaxed whitespace-pre-line text-lg">
-                                {project.fullDescription}
-                            </p>
+                            <RichText text={project.fullDescription} />
                         </div>
 
                         {/* Key Features */}

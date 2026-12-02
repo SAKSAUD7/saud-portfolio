@@ -24,7 +24,77 @@ export interface Project {
   };
 }
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
+  {
+    id: "ninja-park",
+    title: "Ninja Inflatable Park – Booking & Management Platform",
+    shortDescription: "Production booking and management platform for Bengaluru's Ninja Inflatable Park — session & party bookings, digital waivers, Razorpay payments, QR tickets, availability management, a custom CMS, and admin workflows, deployed on Azure.",
+    category: "Full Stack",
+    links: {
+      live: "https://www.ninjainflatablepark.com/",
+    },
+    tags: ["Django", "DRF", "Next.js", "PostgreSQL", "Azure", "Razorpay"],
+    fullDescription: `Ninja Inflatable Park is a large indoor adventure park in Bengaluru. This production-grade, full-stack platform is the operational backbone of the business — unifying the public booking website with the internal tools staff use every day.
+
+The platform digitises the entire customer journey — from session booking and waiver signing to payment, ticketing, and on-site check-in — replacing manual paperwork with a streamlined workflow that cuts queue times and administrative overhead.
+
+---
+
+**🎟️ Customer-Facing Platform**
+• **Session Booking Engine:** Capacity-aware time-slot allocation with automated pricing based on guest counts, ages, and peak hours.
+• **Party Booking Flow:** Dedicated party/package reservations with deposits, headcounts, and add-ons.
+• **Digital Waiver System:** Legally compliant waivers with group signing, age validation, and a kiosk mode for on-site tablets.
+• **Payments & Ticketing:** Razorpay checkout with server-side webhook verification, followed by QR-coded tickets and PDF confirmations.
+
+**⚙️ Admin Operations Portal**
+• **Live Operations Dashboard:** Real-time visibility into bookings, revenue, and facility capacity with charts and analytics.
+• **Check-in & Waiver Verification:** Staff can check guests in, verify waivers, and manage refunds instantly.
+• **Availability & Booking Blocks:** Block slots for private events or maintenance without touching the database.
+• **Custom CMS:** Non-technical managers update pricing, attractions, safety guidelines, banners, and FAQs without developer involvement.
+
+---
+
+**🔧 Engineering Highlights**
+• **Monorepo Architecture:** Turborepo workspace with a Next.js frontend, Django backend, and shared UI/type packages (TypeScript + Zod schemas).
+• **API Layer:** Django REST Framework with JWT authentication (Simple JWT), role-based permissions, and OpenAPI/Swagger documentation.
+• **Pluggable Payment Gateway:** A gateway factory abstraction with Razorpay as the production provider, making it straightforward to add more providers.
+• **Cloud Deployment:** Hosted on Microsoft Azure with PostgreSQL in production, sized for peak-season and weekend traffic.`,
+    features: [
+      "Capacity-Aware Session Booking Engine with Dynamic Pricing",
+      "Party & Package Booking Flow with Deposits",
+      "Digital Waiver System with Group Signing & Kiosk Mode",
+      "Razorpay Payments with Webhook Verification",
+      "QR-Coded Tickets & PDF Booking Confirmations",
+      "Real-time Admin Dashboard for Operations & Revenue",
+      "Custom CMS for Pricing, Attractions & Marketing Content",
+      "Role-Based Access Control (Admin, Manager, Staff, Customer)",
+      "Booking Blocks & Availability Management",
+      "OpenAPI/Swagger-Documented REST API"
+    ],
+    techStack: {
+      frontend: ["Next.js 14", "TypeScript", "Tailwind CSS", "Framer Motion", "Recharts"],
+      backend: ["Python", "Django", "Django REST Framework", "Simple JWT"],
+      database: ["PostgreSQL"],
+      other: ["Microsoft Azure", "Razorpay", "Turborepo", "ReportLab (PDF)", "OpenAPI / Swagger"]
+    },
+    roles: ["Full Stack Developer", "Backend Architect", "Payment Integration", "Deployment Engineer"],
+    images: {
+      main: "/images/gallery/Screenshot 2026-02-05 193653.png",
+      gallery: [
+        "/images/gallery/Screenshot 2026-02-05 193736.png",
+        "/images/gallery/Screenshot 2026-02-05 193753.png",
+        "/images/gallery/Screenshot 2026-02-05 193818.png",
+        "/images/gallery/Screenshot 2026-02-05 193903.png",
+        "/images/gallery/Screenshot 2026-02-05 193915.png",
+        "/images/gallery/Screenshot 2026-02-05 194015.png",
+        "/images/gallery/Screenshot 2026-02-05 194035.png",
+        "/images/gallery/Screenshot 2026-02-06 031734.png",
+        "/images/gallery/Screenshot 2026-02-06 031744.png",
+        "/images/gallery/Screenshot 2026-02-06 031819.png",
+        "/images/gallery/Screenshot 2026-02-06 031838.png"
+      ]
+    }
+  },
   {
     id: "spin-pin",
     title: "SpinPin – Entertainment Venue Platform",
@@ -174,7 +244,7 @@ A dedicated SpinPin mobile app surfaced via a PWA install prompt ("Install SpinP
     shortDescription: "The #1 Junkyard & Auto Salvage Network in the U.S. — a multi-portal, full-stack SaaS platform with a public marketplace, vendor portal, superuser admin dashboard, and mobile app — connecting buyers with 6,567+ verified salvage yards across all 50 states.",
     category: "Full Stack",
     links: {},
-    tags: ["React", "Django", "PostgreSQL", "React Native", "SaaS", "Marketplace"],
+    tags: ["Django", "DRF", "React/Vite", "PostgreSQL", "Web Scraping", "Marketplace"],
     fullDescription: `JYNM (Junkyards Near Me) is the #1 Junkyard & Auto Salvage Network in the United States — a production-grade, multi-portal SaaS platform engineered across four distinct surfaces: a public-facing marketplace, a vendor management portal, a superuser admin command centre, and a cross-platform mobile application.
 
 At its core, JYNM is a three-sided marketplace — connecting buyers (vehicle owners & mechanics), vendors (salvage yards & junkyards), and platform operators — all communicating through a shared Django REST API layer. With 6,567+ active verified vendors spanning all 50 states, 91 live ads, and a real-time lead pipeline, the platform operates at genuine commercial scale.
@@ -244,10 +314,10 @@ A cross-platform mobile app extending the marketplace to on-the-go buyers and fi
       "Unified Django REST API Serving All Four Platform Surfaces"
     ],
     techStack: {
-      frontend: ["React.js", "JavaScript", "CSS3", "Responsive Design"],
+      frontend: ["React.js (Vite)", "JavaScript", "CSS3", "Responsive Design"],
       backend: ["Django", "Django REST Framework", "Python"],
-      database: ["PostgreSQL", "MySQL"],
-      other: ["React Native (Mobile)", "Nginx", "Hostinger", "JWT Auth", "WebSockets", "REST APIs"]
+      database: ["PostgreSQL", "JSON Data Pipelines"],
+      other: ["React Native (Mobile)", "Web Scraping", "Nginx", "Hostinger", "JWT Auth", "REST APIs"]
     },
     roles: ["Full Stack Developer", "System Architect", "API Engineer", "Mobile Developer", "Deployment Engineer"],
     images: {
@@ -356,12 +426,12 @@ The platform is built with a linear, Notion-inspired UI philosophy — every int
   {
     id: "the-metakey",
     title: "The Metakey Platform",
-    shortDescription: "Built backend systems for NFT marketplace integrations, blockchain data pipelines, and game-related API services.",
+    shortDescription: "Backend systems for NFT/Web3 platforms — OpenSea integrations, game APIs, structured data ingestion pipelines, and Dockerized Django/Node.js services.",
     category: "Backend",
     links: {
       live: "https://www.themetakey.com/",
     },
-    tags: ["Node.js", "Python", "Blockchain", "SQL", "NFT"],
+    tags: ["Django", "Node.js", "Python", "OpenSea API", "Docker", "NFT"],
     fullDescription: `The Metakey is a pioneering digital asset and interactive platform company operating at the intersection of NFTs, blockchain gaming, and the metadata ecosystem. This project involved deep backend engineering to support high-fidelity digital assets and cross-platform functional integrations.
 
 My role focused on architecting and maintaining the high-performance backend infrastructure that powers live platforms. This involved ensuring data integrity between on-chain blockchain interactions and internal databases, a critical requirement for accurate asset ownership and transaction history.
@@ -382,9 +452,9 @@ This work directly contributed to the reliability of The Metakey's ecosystem, br
       "Enterprise-Grade RESTful API Security & Validation"
     ],
     techStack: {
-      backend: ["Node.js", "Python", "REST APIs"],
+      backend: ["Django", "Python", "Node.js", "REST APIs"],
       database: ["SQL", "PostgreSQL"],
-      other: ["Docker", "AWS", "Bitquery", "OpenSea API"]
+      other: ["Docker", "AWS", "Bitquery", "OpenSea API", "Web Scraping"]
     },
     roles: ["Backend Developer", "API Engineer"],
     images: {
@@ -458,7 +528,7 @@ The platform architecture emphasizes scalability and data integrity, using a Dja
   {
     id: "mbs-logistics",
     title: "Logistics & Billing Platform",
-    shortDescription: "Implemented billing workflows with tax calculation, invoice generation, and reporting.",
+    shortDescription: "Billing and operations system for a logistics contractor — GST invoicing, lorry receipts, fleet records, and Excel-style revenue reporting.",
     category: "Full Stack",
     links: {
       live: "https://mbslogisticsind.github.io/logistics/MySQL/home%20and%20login/Home.html"
@@ -517,7 +587,7 @@ For practitioners, PhysioCare serves as a mobile office. Doctors can view their 
 Built with **React Native and Expo**, the app delivers a native-grade experience on both iOS and Android. The backend, powered by **Supabase (PostgreSQL)**, ensures HIPAA-compliant data security, real-time synchronization of appointment status, and robust role-based access control. The system is future-proofed with an architecture ready to support AI-driven diagnostic chat assistance.`,
     features: [
       "Secure Role-Based Ecosystem (Patient, Doctor, Admin)",
-      " seamless Home Appointment Booking & Scheduling",
+      "Seamless Home Appointment Booking & Scheduling",
       "Digital Medical Reports & Treatment History Tracking",
       "Doctor's Dashboard for Session & Patient Management",
       "Real-time Notification & Reminder System",
@@ -576,8 +646,8 @@ The system's data model is architected for growth, supporting complex relationsh
   },
   {
     id: "flexi-pdf",
-    title: "Document Automation Tool",
-    shortDescription: "Built backend utilities for automated PDF generation and file processing.",
+    title: "FlexiPDF – Document Automation",
+    shortDescription: "Web application and backend utilities for automated PDF generation and document/file processing — convert, merge, split, compress, and secure PDFs in the browser.",
     category: "Full Stack",
     links: {
       live: "https://flexipdf-9frt.onrender.com/"
@@ -625,10 +695,10 @@ Recognizing the sensitivity of uploaded documents, the system is built with a "z
   {
     id: "crumblee-web",
     title: "Crumblee Web Application",
-    shortDescription: "Modern web application for food discovery and restaurant",
+    shortDescription: "Modern Next.js web application for food discovery — searchable, filterable listings with a fast, mobile-first UI.",
     category: "Full Stack",
     links: {
-      live: "https://crumblee-web-rc8f-git-main-saud-ali-khans-projects.vercel.app/"
+      live: "https://crumblee-web-rc8f.vercel.app/"
     },
     tags: ["Next.js", "React", "Web App", "Search", "Discovery"],
     fullDescription: `Crumblee is a modern, discovery-focused web application designed to help users find the best dining experiences based on their specific preferences and location. It serves as a digital culinary guide, organizing restaurant data into an accessible, searchable, and visually engaging format.
@@ -694,3 +764,28 @@ Developed with clean, semantic HTML5, modern CSS3, and JavaScript, the site is o
     }
   }
 ];
+
+// Display order (mirrors the resume's Key Projects). The first 3 appear on the home page.
+// Projects not listed here keep their relative order and appear at the end.
+const DISPLAY_ORDER = [
+  "ninja-park",
+  "spin-pin",
+  "360lms",
+  "junkyard",
+  "the-metakey",
+  "bsm-platform",
+  "flexi-pdf",
+  "stravion",
+  "mbs-logistics",
+  "crumblee-web",
+  "physio-care",
+  "blink-wash",
+  "ma-electricals",
+];
+
+const rank = (id: string) => {
+  const i = DISPLAY_ORDER.indexOf(id);
+  return i === -1 ? DISPLAY_ORDER.length : i;
+};
+
+export const projects: Project[] = [...allProjects].sort((a, b) => rank(a.id) - rank(b.id));

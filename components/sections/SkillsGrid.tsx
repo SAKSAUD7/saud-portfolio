@@ -9,72 +9,95 @@ const skillCategories = [
         title: "Languages",
         color: "purple" as const,
         skills: [
-            { name: "JavaScript ", level: 95 },
-            { name: "TypeScript", level: 90 },
-            { name: "Python", level: 90 },
-            { name: "SQL", level: 85 },
-            { name: "HTML5 / CSS3", level: 95 },
-        ],
-    },
-    {
-        title: "Frontend",
-        color: "blue" as const,
-        skills: [
-            { name: "React.js", level: 95 },
-            { name: "Next.js 14 ", level: 70 },
-            { name: "React Native", level: 85 },
-            { name: "Tailwind CSS", level: 95 },
-            { name: "Framer Motion", level: 75 },
-            { name: "Redux / Zustand", level: 70 },
+            { name: "Python", level: 92 },
+            { name: "JavaScript", level: 92 },
+            { name: "TypeScript", level: 88 },
+            { name: "SQL", level: 88 },
+            { name: "Java", level: 75 },
+            { name: "Go", level: 65 },
+            { name: "HTML5 / CSS3", level: 92 },
         ],
     },
     {
         title: "Backend",
         color: "cyan" as const,
         skills: [
-            { name: "Django", level: 90 },
-            { name: "Django REST", level: 90 },
-            { name: "Node.js", level: 85 },
-            { name: "Express.js", level: 85 },
-            { name: "FastAPI", level: 80 },
-            { name: "GraphQL", level: 75 },
-
+            { name: "Django", level: 92 },
+            { name: "Django REST Framework", level: 92 },
+            { name: "Node.js / Express", level: 85 },
+            { name: "Flask", level: 80 },
+            { name: "FastAPI", level: 75 },
+            { name: "Spring Boot", level: 70 },
+            { name: "REST API Design", level: 92 },
         ],
     },
     {
-        title: "Database & Cloud",
+        title: "Frontend",
+        color: "blue" as const,
+        skills: [
+            { name: "React.js", level: 92 },
+            { name: "Next.js", level: 88 },
+            { name: "Tailwind CSS", level: 92 },
+            { name: "Responsive UI", level: 90 },
+            { name: "Framer Motion", level: 78 },
+            { name: "React Native", level: 75 },
+        ],
+    },
+    {
+        title: "Data",
         color: "green" as const,
         skills: [
             { name: "PostgreSQL", level: 90 },
-            { name: "MySQL", level: 85 },
-            { name: "Supabase", level: 90 },
-            { name: "AWS", level: 75 },
-            { name: "Azure", level: 80 },
+            { name: "Query Optimization", level: 85 },
+            { name: "Data Modeling", level: 88 },
+            { name: "MongoDB", level: 78 },
+            { name: "MySQL / SQLite", level: 85 },
             { name: "Redis", level: 70 },
         ],
     },
     {
-        title: "Tools & DevOps",
-        color: "purple" as const, // Reusing purple for tools
+        title: "Cloud & DevOps",
+        color: "purple" as const,
         skills: [
-            { name: "Git / GitHub", level: 95 },
+            { name: "Azure (App Service, SWA)", level: 85 },
+            { name: "AWS (EC2, S3, Lambda)", level: 78 },
             { name: "Docker", level: 80 },
-            { name: "Postman", level: 90 },
-            { name: "Figma", level: 75 },
+            { name: "Git / GitHub", level: 95 },
+            { name: "CI/CD (GitHub Actions)", level: 80 },
             { name: "Vercel", level: 90 },
-            { name: "VS Code", level: 95 },
+        ],
+    },
+    {
+        title: "AI & Automation",
+        color: "pink" as const,
+        skills: [
+            { name: "LLM API Integration", level: 85 },
+            { name: "AI-Assisted Development", level: 90 },
+            { name: "Web Scraping", level: 88 },
+            { name: "Workflow Automation", level: 85 },
+            { name: "Computer Vision (OpenCV)", level: 72 },
+        ],
+    },
+    {
+        title: "Security & Engineering",
+        color: "cyan" as const,
+        skills: [
+            { name: "JWT / OAuth2", level: 88 },
+            { name: "Role-Based Access (RBAC)", level: 90 },
+            { name: "Production Troubleshooting", level: 88 },
+            { name: "Technical SEO", level: 82 },
+            { name: "SDLC Practices", level: 85 },
         ],
     },
     {
         title: "Testing & QA",
-        color: "pink" as const,
+        color: "green" as const,
         skills: [
-            { name: "API Testing & Debugging", level: 95 },
-            { name: "Web App Testing", level: 90 },
-            { name: "Game Testing", level: 85 },
+            { name: "API Testing (Postman)", level: 92 },
+            { name: "Debugging & Validation", level: 90 },
             { name: "Data Integrity Checks", level: 90 },
-            { name: "System Validation", level: 85 },
-            { name: "Performance Profiling", level: 80 },
+            { name: "Web App Testing", level: 88 },
+            { name: "Performance Profiling", level: 78 },
         ],
     },
 ];
@@ -99,8 +122,8 @@ export default function SkillsGrid() {
                         </p>
                     </motion.div>
 
-                    {/* Skills Grid - Compact 3 column layout */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {/* Skills Grid - 8 categories: 1 / 2 / 4 columns */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
                         {skillCategories.map((category, categoryIndex) => (
                             <motion.div
                                 key={category.title}

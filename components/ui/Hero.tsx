@@ -3,7 +3,8 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Download, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowRight, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { profile } from "@/data/profile";
 
 export default function Hero() {
     return (
@@ -38,10 +39,29 @@ export default function Hero() {
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.3 }}
-                                className="text-xl md:text-2xl text-gray-400 mb-8 font-light tracking-wide"
+                                className="text-xl md:text-2xl text-gray-400 mb-4 font-light tracking-wide"
                             >
-                                Full Stack Developer
+                                {profile.title}
                             </motion.p>
+
+                            {/* Availability + location */}
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.35 }}
+                                className="flex flex-wrap items-center gap-3 mb-8 text-sm"
+                            >
+                                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-green-500/30 bg-green-500/10 text-green-400">
+                                    <span className="relative flex h-2 w-2">
+                                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
+                                        <span className="relative inline-flex rounded-full h-2 w-2 bg-green-400" />
+                                    </span>
+                                    Open to opportunities
+                                </span>
+                                <span className="inline-flex items-center gap-1.5 text-gray-500">
+                                    <MapPin size={14} /> {profile.location}
+                                </span>
+                            </motion.div>
 
                             {/* Description */}
                             <motion.p
@@ -50,9 +70,9 @@ export default function Hero() {
                                 transition={{ delay: 0.4 }}
                                 className="text-gray-400 text-base md:text-lg mb-10 max-w-xl leading-relaxed"
                             >
-                                Full-stack developer with 2.5+ years of experience designing, testing, and maintaining high-performance
-                                applications. Specialized in backend architecture, API development, database systems, and frontend integration,
-                                with a strong focus on reliability and real-world performance.
+                                Full Stack Developer with {profile.yearsExperience} years building and running production web applications end to end.
+                                Backend-strong across Python/Django, Node.js and Java/Spring Boot, with React/Next.js on the frontend and
+                                PostgreSQL underneath — shipping booking platforms, marketplaces, an LMS and SaaS products on Azure and AWS.
                             </motion.p>
 
                             {/* CTA Buttons */}
@@ -70,13 +90,15 @@ export default function Hero() {
                                     <ArrowRight size={20} />
                                 </Link>
 
-                                <Link
-                                    href="https://drive.google.com/file/d/1xzF2BRZTglS0OAQeh3SJ75yV2umwP7Ub/view?usp=drivesdk"
+                                <a
+                                    href={profile.resumeUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     className="px-8 py-4 border-2 border-white/20 text-white font-semibold rounded-md hover:bg-white/5 transition-all flex items-center gap-2"
                                 >
                                     Download Resume
                                     <Download size={18} />
-                                </Link>
+                                </a>
                             </motion.div>
 
                             {/* Social Links */}
@@ -87,7 +109,7 @@ export default function Hero() {
                                 className="flex gap-4"
                             >
                                 <a
-                                    href="https://github.com/SAKSAUD7"
+                                    href={profile.github}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="w-10 h-10 flex items-center justify-center border border-white/20 rounded-md hover:bg-white/5 hover:border-white/40 transition-all"
@@ -96,7 +118,7 @@ export default function Hero() {
                                     <Github size={20} className="text-gray-400" />
                                 </a>
                                 <a
-                                    href="https://www.linkedin.com/in/saud-ali-khan-b8a5a2252/"
+                                    href={profile.linkedin}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="w-10 h-10 flex items-center justify-center border border-white/20 rounded-md hover:bg-white/5 hover:border-white/40 transition-all"
@@ -105,7 +127,7 @@ export default function Hero() {
                                     <Linkedin size={20} className="text-gray-400" />
                                 </a>
                                 <a
-                                    href="mailto:saksaud7@gmail.com"
+                                    href={`mailto:${profile.email}`}
                                     className="w-10 h-10 flex items-center justify-center border border-white/20 rounded-md hover:bg-white/5 hover:border-white/40 transition-all"
                                     aria-label="Email"
                                 >
@@ -125,8 +147,8 @@ export default function Hero() {
                                 {/* Photo container - clean, no effects */}
                                 <div className="relative aspect-[3/4] w-[85%] sm:w-[90%] md:w-full mx-auto overflow-hidden rounded-2xl md:rounded-3xl">
                                     <Image
-                                        src="/images/profile image sak.png"
-                                        alt="Saud Ali Khan - Full Stack Developer"
+                                        src={profile.profileImage}
+                                        alt={`${profile.name} - ${profile.title}`}
                                         fill
                                         className="object-cover"
                                         priority

@@ -1,45 +1,47 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Briefcase, Calendar } from "lucide-react";
+import { Calendar, MapPin } from "lucide-react";
 
 const experience = [
     {
         company: "ARN & Co",
         role: "Full Stack Developer",
-        period: "Feb 2025 - Present",
+        period: "Feb 2025 – Present",
+        location: "Bengaluru, India",
         points: [
-            "Designed, developed, and maintained full-stack web applications with strong backend focus.",
-            "Built REST APIs for booking systems, CMS modules, and internal business tools using Django and DRF.",
-            "Developed backend services using Django and Django REST Framework.",
-            "Designed SQL schemas, optimized queries, and handled transactional workflows.",
-            "Implemented authentication, authorization, and secure access control.",
-            "Performed API testing, debugging, and validation using Postman."
+            "Design, develop, and maintain production full-stack web applications with a backend-first focus using Django/DRF and Next.js.",
+            "Build REST APIs powering booking systems, CMS modules, internal tools, and workflow-driven applications.",
+            "Design PostgreSQL schemas and optimize queries; implement transaction-safe workflows with data-integrity checks.",
+            "Implement authentication and authorization (JWT/OAuth2, RBAC) across services.",
+            "Deploy and troubleshoot applications on Microsoft Azure; own production debugging end to end.",
+            "Drive API quality with Postman-based testing, validation, and response optimization across the SDLC."
         ],
-        tech: ["Django", "React", "PostgreSQL"]
+        tech: ["Django", "DRF", "Next.js", "PostgreSQL", "Azure", "JWT / OAuth2", "RBAC"]
     },
     {
         company: "The Metakey",
         role: "Backend Developer",
-        period: "May 2023 - Sep 2024",
+        period: "May 2023 – Sep 2025",
+        location: "Remote",
         points: [
-            "Developed backend systems for interactive and digital asset-driven platforms.",
-            "Integrated third-party APIs and external data providers.",
-            "Built backend services supporting game-related platforms.",
-            "Implemented web scraping and structured data extraction workflows.",
-            "Conducted API testing, debugging, and response validation."
+            "Developed backend systems and scalable REST APIs for interactive and digital-asset platforms using Django.",
+            "Integrated third-party APIs and external data providers, owning validation, debugging, and response optimization.",
+            "Built backend services for game-related platforms; collaborated with frontend engineers on end-to-end delivery.",
+            "Implemented web scraping and structured data-extraction pipelines for large datasets."
         ],
-        tech: ["Node.js", "Python", "Blockchain API"]
+        tech: ["Django", "Python", "Node.js", "REST APIs", "OpenSea API", "Docker", "Web Scraping"]
     },
     {
-        company: "Airobosoft",
+        company: "AiRobosoft",
         role: "AI / ML Intern",
-        period: "Sep 2021 - Nov 2021",
+        period: "Sep 2021 – Nov 2021",
+        location: "Bengaluru, India",
         points: [
-            "Built a driver drowsiness detection system using Python and computer vision.",
-            "Developed a desktop-based AI voice assistant for task automation.",
+            "Built a real-time driver drowsiness detection system in Python using computer vision (OpenCV, Eye Aspect Ratio).",
+            "Developed a desktop AI voice assistant for task automation, gaining hands-on ML/automation exposure.",
         ],
-        tech: ["Python", "TensorFlow", "OpenCV"]
+        tech: ["Python", "OpenCV", "Computer Vision"]
     }
 ];
 
@@ -64,9 +66,15 @@ export default function ExperienceTimeline() {
                         <span className="text-lg text-purple-400 font-medium">{item.company}</span>
                     </div>
 
-                    <div className="flex items-center gap-2 text-sm text-gray-500 mb-4 font-mono">
-                        <Calendar size={14} />
-                        {item.period}
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-500 mb-4 font-mono">
+                        <span className="flex items-center gap-2">
+                            <Calendar size={14} />
+                            {item.period}
+                        </span>
+                        <span className="flex items-center gap-2">
+                            <MapPin size={14} />
+                            {item.location}
+                        </span>
                     </div>
 
                     <ul className="text-gray-400 leading-relaxed mb-4 max-w-2xl list-disc pl-5 space-y-2">

@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { Download, Phone } from "lucide-react";
 import { useState, useEffect } from "react";
+import { profile } from "@/data/profile";
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
@@ -88,7 +89,7 @@ export default function Navbar() {
 
                             {/* WhatsApp Phone Number */}
                             <motion.a
-                                href="https://wa.me/917411091256"
+                                href={profile.whatsapp}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 initial={{ opacity: 0, scale: 0.9 }}
@@ -97,12 +98,14 @@ export default function Navbar() {
                                 className="flex items-center gap-2 px-4 py-2 rounded-full border border-green-500/40 text-green-400 hover:bg-green-500/10 hover:border-green-400 transition-all text-sm font-medium"
                             >
                                 <Phone size={14} />
-                                +91 74110 91256
+                                {profile.phoneDisplay}
                             </motion.a>
 
                             {/* Resume Download Button */}
                             <motion.a
-                                href="https://drive.google.com/file/d/1xzF2BRZTglS0OAQeh3SJ75yV2umwP7Ub/view?usp=drivesdk"
+                                href={profile.resumeUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 initial={{ opacity: 0, scale: 0.9 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 transition={{ delay: 0.5 }}
@@ -176,17 +179,19 @@ export default function Navbar() {
                                 className="mt-8 flex flex-col items-center gap-4"
                             >
                                 <a
-                                    href="https://wa.me/917411091256"
+                                    href={profile.whatsapp}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     onClick={() => setMobileMenuOpen(false)}
                                     className="flex items-center gap-2 px-8 py-4 rounded-full border border-green-500/50 text-green-400 text-lg font-semibold hover:bg-green-500/10 transition-colors"
                                 >
                                     <Phone size={20} />
-                                    +91 74110 91256
+                                    {profile.phoneDisplay}
                                 </a>
                                 <a
-                                    href="https://drive.google.com/file/d/1xzF2BRZTglS0OAQeh3SJ75yV2umwP7Ub/view?usp=drivesdk"
+                                    href={profile.resumeUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                     className="px-8 py-4 bg-white text-black text-lg font-bold rounded-full flex items-center gap-2 hover:bg-gray-200 transition-colors"
                                 >
                                     Download Resume

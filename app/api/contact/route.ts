@@ -13,20 +13,35 @@ const contactSchema = z.object({
     message: z.string().min(10, "Message must be at least 10 characters").max(5000),
 });
 
+function escapeHtml(value: string): string {
+    return value
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 export async function POST(request: NextRequest) {
     try {
         // Parse request body
         const body = await request.json();
 
-        // Validate input
-        const validatedData = contactSchema.parse(body);
+        // Validate input, then escape everything that gets interpolated into HTML
+        const parsed = contactSchema.parse(body);
+        const validatedData = {
+            name: escapeHtml(parsed.name),
+            email: escapeHtml(parsed.email),
+            subject: escapeHtml(parsed.subject),
+            message: escapeHtml(parsed.message),
+        };
 
         // Send email using Resend
         const { data, error } = await resend.emails.send({
             from: "Portfolio Contact <onboarding@resend.dev>", // Resend's test domain
             to: ["saksaud7411@gmail.com"],
-            replyTo: validatedData.email,
-            subject: `Portfolio Contact: ${validatedData.subject}`,
+            replyTo: parsed.email,
+            subject: `Portfolio Contact: ${parsed.subject.replace(/[\r\n]+/g, " ")}`,
             html: `
                 <!DOCTYPE html>
                 <html>

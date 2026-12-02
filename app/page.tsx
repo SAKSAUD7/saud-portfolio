@@ -8,12 +8,12 @@ import SkillsGrid from "@/components/sections/SkillsGrid";
 import TechnicalAreas from "@/components/sections/TechnicalAreas";
 import Certifications from "@/components/sections/Certifications";
 import Footer from "@/components/ui/Footer";
-import Link from "next/link";
 import { Download, Mail, MapPin, Phone, Linkedin, Github } from "lucide-react";
+import { profile } from "@/data/profile";
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen pb-16 md:pb-0">
       <Navbar />
       <VerticalNav />
       <Hero />
@@ -32,31 +32,33 @@ export default function Home() {
                   Full Stack Developer
                 </h3>
                 <p className="text-gray-300 leading-relaxed text-lg mb-6">
-                  Full Stack Developer with <span className="text-white font-semibold">2.5+ years</span> of hands-on experience designing, developing, testing, and
-                  maintaining end-to-end web applications and backend systems.  And Have worked at <span className="text-purple-400 font-semibold">The metakey</span>Currently working at <span className="text-purple-400 font-semibold">ARN & Co</span>.
+                  Full Stack Developer with <span className="text-white font-semibold">{profile.yearsExperience} years</span> of experience designing, building, and
+                  maintaining production web applications end to end. Currently at <span className="text-purple-400 font-semibold">ARN &amp; Co</span>, previously
+                  a Backend Developer at <span className="text-purple-400 font-semibold">The Metakey</span>.
                 </p>
                 <p className="text-gray-300 leading-relaxed text-lg mb-6">
-                  Strong experience in <span className="text-white font-semibold">JavaScript and Python</span>, leveraging Node.js and Django for backend architecture,
-                  REST API development, and SQL-based data modeling. Proven experience in API testing, debugging, and data integrity checks.
+                  Backend-strong across <span className="text-white font-semibold">Python/Django, Node.js, and Java/Spring Boot</span>, with React/Next.js on the
+                  frontend and PostgreSQL under the hood. I&apos;ve shipped booking platforms, marketplaces, an LMS, and SaaS products — owning REST API design,
+                  authentication/RBAC, cloud deployment on <span className="text-white font-semibold">Azure and AWS</span>, and production troubleshooting.
                 </p>
                 <p className="text-gray-300 leading-relaxed text-lg mb-8">
-                  Comfortable working across the complete development lifecycle and collaborating with cross-functional teams to deliver
-                  <span className="text-white font-semibold"> secure, scalable applications</span>.
+                  Comfortable integrating <span className="text-white font-semibold">AI/LLM APIs</span> and automating operational workflows, and working across
+                  the full SDLC with cross-functional teams to deliver <span className="text-white font-semibold">secure, scalable applications</span>.
                 </p>
 
                 <div className="flex flex-wrap gap-6 text-gray-400 text-sm mb-8">
-                  <span className="flex items-center gap-2"><MapPin size={16} className="text-purple-400" /> Bangalore, India</span>
-                  <a href="mailto:saksaud7411@gmail.com" className="flex items-center gap-2 hover:text-white transition-colors">
-                    <Mail size={16} className="text-purple-400" /> saksaud7411@gmail.com
+                  <span className="flex items-center gap-2"><MapPin size={16} className="text-purple-400" /> {profile.location}</span>
+                  <a href={`mailto:${profile.email}`} className="flex items-center gap-2 hover:text-white transition-colors">
+                    <Mail size={16} className="text-purple-400" /> {profile.email}
                   </a>
-                  <a href="tel:+917411091256" className="flex items-center gap-2 hover:text-white transition-colors">
-                    <Phone size={16} className="text-purple-400" /> +91 74110 91256
+                  <a href={profile.phoneHref} className="flex items-center gap-2 hover:text-white transition-colors">
+                    <Phone size={16} className="text-purple-400" /> {profile.phoneDisplay}
                   </a>
                 </div>
 
                 <div className="flex flex-wrap gap-4">
                   <a
-                    href="https://linkedin.com/in/saud-ali-khan-35b366191"
+                    href={profile.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 px-4 py-2 bg-blue-600/20 border border-blue-500/30 text-white rounded-full hover:bg-blue-600/30 transition-colors text-sm"
@@ -64,7 +66,7 @@ export default function Home() {
                     <Linkedin size={16} /> LinkedIn
                   </a>
                   <a
-                    href="https://github.com/SAKSAUD7"
+                    href={profile.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 px-4 py-2 bg-gray-600/20 border border-gray-500/30 text-white rounded-full hover:bg-gray-600/30 transition-colors text-sm"
@@ -74,20 +76,22 @@ export default function Home() {
                 </div>
               </div>
 
-              <Link
-                href="https://drive.google.com/file/d/1xzF2BRZTglS0OAQeh3SJ75yV2umwP7Ub/view?usp=drivesdk"
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="shrink-0 px-6 py-3 bg-white text-black font-semibold rounded-full flex items-center gap-2 hover:bg-gray-200 transition-colors"
               >
                 Download Resume <Download size={18} />
-              </Link>
+              </a>
             </div>
 
             {/* Education */}
             <div className="bg-[#111] border border-white/5 p-8 rounded-2xl">
               <h3 className="text-2xl font-bold font-outfit mb-6">Education</h3>
               <div>
-                <h4 className="text-xl font-bold text-white mb-2">Bachelor of Engineering – Information Science</h4>
-                <p className="text-purple-400 mb-2">HKBK College of Engineering, Bangalore</p>
+                <h4 className="text-xl font-bold text-white mb-2">B.E. – Information Science &amp; Engineering</h4>
+                <p className="text-purple-400 mb-2">HKBK College of Engineering, Bengaluru</p>
                 <p className="text-gray-500 text-sm mb-1">Visvesvaraya Technological University (VTU)</p>
                 <p className="text-gray-500 text-sm">2018 – 2022</p>
               </div>
@@ -97,10 +101,7 @@ export default function Home() {
       </section>
 
       {/* Technical Areas */}
-      <div id="technical-areas">
-        <TechnicalAreas />
-
-      </div>
+      <TechnicalAreas />
 
       {/* Experience Timeline */}
       <section className="py-24 bg-black" id="experience">
@@ -113,26 +114,16 @@ export default function Home() {
       </section>
 
       {/* Skills */}
-      <div id="skills">
-        <SkillsGrid />
-
-      </div>
+      <SkillsGrid />
 
       {/* Projects */}
-      <div id="projects">
-        <ProjectGrid />
-
-      </div>
+      <ProjectGrid />
 
       {/* Certifications */}
-      <div id="certifications">
-        <Certifications />
-      </div>
+      <Certifications />
 
       {/* Contact/Footer */}
-      <div id="contact">
-        <Footer />
-      </div>
+      <Footer />
     </main>
   );
 }

@@ -3,8 +3,8 @@
 import { motion } from "framer-motion";
 import GlassCard from "../ui/GlassCard";
 import {
-    Code, Database, Shield, Zap, FileCode,
-    Activity, FileText, Workflow
+    Code, Database, Shield, Zap, Cloud,
+    Bot, FileText, Workflow
 } from "lucide-react";
 
 const technicalAreas = [
@@ -21,14 +21,14 @@ const technicalAreas = [
         color: "blue"
     },
     {
-        title: "SQL & Database",
-        description: "Schema design, joins, migrations, and query optimization",
+        title: "PostgreSQL & Data",
+        description: "Schema design, migrations, query optimization, and transaction-safe workflows",
         icon: Database,
         color: "green"
     },
     {
         title: "Authentication & Security",
-        description: "Role-based access control and secure authentication flows",
+        description: "JWT/OAuth2, role-based access control, and secure authentication flows",
         icon: Shield,
         color: "red"
     },
@@ -39,15 +39,15 @@ const technicalAreas = [
         color: "orange"
     },
     {
-        title: "API Testing & Debugging",
-        description: "Comprehensive testing, validation, and reliability checks",
-        icon: Activity,
+        title: "Cloud & Deployment",
+        description: "Azure App Service, AWS (EC2, S3, Lambda), Docker, CI/CD, and production troubleshooting",
+        icon: Cloud,
         color: "cyan"
     },
     {
-        title: "Data Processing",
-        description: "Web scraping, data ingestion, and structured extraction",
-        icon: FileCode,
+        title: "AI & Automation",
+        description: "LLM API integration, web scraping, data pipelines, and workflow automation",
+        icon: Bot,
         color: "pink"
     },
     {

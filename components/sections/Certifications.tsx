@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Award, ExternalLink } from "lucide-react";
+import { Award } from "lucide-react";
 
 const certifications = [
     {
@@ -16,7 +16,7 @@ const certifications = [
     },
     {
         title: "Cloud Computing & AWS Fundamentals",
-        provider: "Online Course",
+        provider: "The Odin Project",
         icon: "☁️"
     },
     {

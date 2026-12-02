@@ -9,7 +9,8 @@ import Footer from "@/components/ui/Footer";
 import { useState } from "react";
 import clsx from "clsx";
 
-const categories = ["All", "Full Stack", "Front End", "Backend", "Mobile"];
+// Must match Project["category"] values in data/projects.ts
+const categories = ["All", "Full Stack", "Frontend", "Backend", "Mobile"];
 
 export default function ProjectsPage() {
     const [activeCategory, setActiveCategory] = useState("All");

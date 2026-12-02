@@ -2,10 +2,11 @@
 
 import { motion } from "framer-motion";
 import GlassCard from "../ui/GlassCard";
+import { profile } from "@/data/profile";
 
 const stats = [
     {
-        value: "2.5+",
+        value: profile.yearsExperience,
         label: "Years Experience",
         gradient: "from-purple-500 to-purple-600"
     },
@@ -15,12 +16,12 @@ const stats = [
         gradient: "from-blue-500 to-blue-600"
     },
     {
-        value: "22+",
+        value: "30+",
         label: "Technologies",
         gradient: "from-cyan-500 to-cyan-600"
     },
     {
-        value: "10",
+        value: "10+",
         label: "Live Deployments",
         gradient: "from-green-500 to-green-600"
     }
