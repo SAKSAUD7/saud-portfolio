@@ -33,7 +33,7 @@ const certifications = [
 
 export default function Certifications() {
     return (
-        <section className="py-24 bg-black" id="certifications">
+        <section className="py-24" id="certifications">
             <div className="container mx-auto px-6">
                 <div className="max-w-4xl mx-auto">
                     <div className="text-center mb-12">

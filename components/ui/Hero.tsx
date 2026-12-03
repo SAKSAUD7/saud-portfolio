@@ -8,11 +8,11 @@ import { profile } from "@/data/profile";
 
 export default function Hero() {
     return (
-        <section id="home" className="relative min-h-screen flex items-center justify-center bg-black pt-20">
-            {/* Minimal background */}
-            <div className="absolute inset-0 bg-black" />
+        <section id="home" className="relative min-h-screen flex items-center justify-center pt-20">
 
-            <div className="container mx-auto px-6 z-10">
+            {/* no z-index here: as a flex item it would create a stacking context
+                below liquidGL's canvas and hide the glass badge's text */}
+            <div className="container mx-auto px-6">
                 <div className="max-w-7xl mx-auto">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
                         {/* Left Side - Text Content */}
@@ -144,8 +144,8 @@ export default function Hero() {
                             className="order-1 lg:order-2 flex justify-center lg:justify-end"
                         >
                             <div className="relative w-full max-w-md lg:max-w-lg">
-                                {/* Photo container - clean, no effects */}
-                                <div className="relative aspect-[3/4] w-[85%] sm:w-[90%] md:w-full mx-auto overflow-hidden rounded-2xl md:rounded-3xl">
+                                {/* Photo container */}
+                                <div id="hero-visual" className="relative aspect-[3/4] w-[85%] sm:w-[90%] md:w-full mx-auto overflow-hidden rounded-2xl md:rounded-3xl">
                                     <Image
                                         src={profile.profileImage}
                                         alt={`${profile.name} - ${profile.title}`}
@@ -154,6 +154,25 @@ export default function Hero() {
                                         priority
                                         quality={100}
                                     />
+
+                                    {/* Liquid glass badge refracting the photo behind it */}
+                                    <div
+                                        data-liquid-glass="local"
+                                        data-lg-snapshot="#hero-visual"
+                                        data-lg-z="20"
+                                        className="glass-surface z-20 absolute left-4 right-4 bottom-4 sm:left-6 sm:right-6 sm:bottom-6 rounded-2xl px-5 py-4"
+                                    >
+                                        <div className="glass-content flex items-center justify-between gap-4">
+                                            <div>
+                                                <p className="font-outfit text-2xl font-bold leading-none text-white">{profile.yearsExperience}</p>
+                                                <p className="mt-1 text-xs uppercase tracking-wider text-white/70">Years shipping</p>
+                                            </div>
+                                            <div className="text-right">
+                                                <p className="text-sm font-semibold text-white">{profile.title}</p>
+                                                <p className="mt-1 text-xs text-white/70">{profile.location}</p>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </motion.div>

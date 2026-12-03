@@ -6,6 +6,8 @@ import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/ui/Footer";
+import FollowLabel from "@/components/fx/FollowLabel";
+import AmbientBackground from "@/components/fx/AmbientBackground";
 import { useState } from "react";
 import clsx from "clsx";
 
@@ -20,7 +22,8 @@ export default function ProjectsPage() {
         : projects.filter(p => p.category === activeCategory || p.tags.includes(activeCategory));
 
     return (
-        <main className="min-h-screen bg-black">
+        <main className="relative isolate min-h-screen">
+            <AmbientBackground variant="short" />
             <Navbar />
 
             <div className="pt-32 pb-20 container mx-auto px-6">
@@ -54,17 +57,19 @@ export default function ProjectsPage() {
                             transition={{ delay: index * 0.05 }}
                             className="group bg-[#111] border border-white/5 rounded-2xl overflow-hidden hover:border-white/10 transition-all"
                         >
-                            <Link href={`/projects/${project.id}`} className="block">
-                                <div className="aspect-video bg-[#1a1a1a] relative overflow-hidden">
-                                    <Image
-                                        src={project.images.main}
-                                        alt={project.title}
-                                        fill
-                                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                                    />
-                                </div>
-                            </Link>
+                            <FollowLabel label="View case study">
+                                <Link href={`/projects/${project.id}`} className="block">
+                                    <div className="aspect-video bg-[#1a1a1a] relative overflow-hidden">
+                                        <Image
+                                            src={project.images.main}
+                                            alt={project.title}
+                                            fill
+                                            className="object-cover group-hover:scale-105 transition-transform duration-500"
+                                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                                        />
+                                    </div>
+                                </Link>
+                            </FollowLabel>
 
                             <div className="p-6 relative z-10 bg-[#111]">
                                 <h3 className="text-xl font-bold font-outfit text-white mb-2">{project.title}</h3>

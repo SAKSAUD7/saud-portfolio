@@ -2,13 +2,15 @@
 
 import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/ui/Footer";
+import AmbientBackground from "@/components/fx/AmbientBackground";
 import ContactForm from "@/components/ui/ContactForm";
 import { Mail, MapPin, Phone, Github, Linkedin } from "lucide-react";
 import { profile } from "@/data/profile";
 
 export default function ContactPage() {
     return (
-        <main className="min-h-screen bg-black flex flex-col">
+        <main className="relative isolate min-h-screen flex flex-col">
+            <AmbientBackground variant="short" />
             <Navbar />
 
             <div className="flex-1 container mx-auto px-6 pt-32 pb-20">

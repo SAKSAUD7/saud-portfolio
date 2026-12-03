@@ -8,7 +8,7 @@ import ProjectCard from "../ui/ProjectCard";
 
 export default function ProjectGrid() {
     return (
-        <section className="py-24 bg-black" id="projects">
+        <section className="py-24" id="projects">
             <div className="container mx-auto px-6">
                 <div className="flex justify-between items-end mb-12">
                     <motion.div

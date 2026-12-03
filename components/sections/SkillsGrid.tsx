@@ -104,7 +104,7 @@ const skillCategories = [
 
 export default function SkillsGrid() {
     return (
-        <section className="py-20 bg-black" id="skills">
+        <section className="py-20" id="skills">
             <div className="container mx-auto px-4 md:px-6">
                 <div className="max-w-7xl mx-auto">
                     {/* Section Header */}

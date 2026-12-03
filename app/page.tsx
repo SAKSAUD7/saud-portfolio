@@ -8,20 +8,32 @@ import SkillsGrid from "@/components/sections/SkillsGrid";
 import TechnicalAreas from "@/components/sections/TechnicalAreas";
 import Certifications from "@/components/sections/Certifications";
 import Footer from "@/components/ui/Footer";
+import AmbientBackground from "@/components/fx/AmbientBackground";
+import PourText from "@/components/fx/PourText";
+import PhotoTrail from "@/components/sections/PhotoTrail";
 import { Download, Mail, MapPin, Phone, Linkedin, Github } from "lucide-react";
 import { profile } from "@/data/profile";
 
 export default function Home() {
   return (
-    <main className="min-h-screen pb-16 md:pb-0">
+    <main className="relative min-h-screen pb-24 md:pb-0">
+      {/* main is deliberately not `isolate`: the hero glass badge must stack above liquidGL's canvas */}
+      <AmbientBackground />
       <Navbar />
       <VerticalNav />
       <Hero />
 
       {/* About Section */}
-      <section className="py-24 bg-black" id="about">
+      <section className="py-24" id="about">
         <div className="container mx-auto px-6">
           <div className="max-w-5xl mx-auto">
+            {/* Pour scroll statement */}
+            <PourText
+              className="font-outfit text-3xl md:text-5xl font-bold leading-tight mb-20 max-w-4xl"
+              text="I design, build and ship production web apps end to end, from REST APIs and secure auth to cloud deployments and the interfaces people use every day."
+              highlight={["production", "secure", "cloud", "interfaces"]}
+            />
+
             {/* Stats Cards */}
             <StatsCards />
 
@@ -87,7 +99,7 @@ export default function Home() {
             </div>
 
             {/* Education */}
-            <div className="bg-[#111] border border-white/5 p-8 rounded-2xl">
+            <div className="bg-white/[0.03] backdrop-blur-sm border border-white/10 p-8 rounded-2xl">
               <h3 className="text-2xl font-bold font-outfit mb-6">Education</h3>
               <div>
                 <h4 className="text-xl font-bold text-white mb-2">B.E. – Information Science &amp; Engineering</h4>
@@ -104,7 +116,7 @@ export default function Home() {
       <TechnicalAreas />
 
       {/* Experience Timeline */}
-      <section className="py-24 bg-black" id="experience">
+      <section className="py-24" id="experience">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-4xl md:text-5xl font-bold font-outfit mb-12">Professional Experience</h2>
@@ -118,6 +130,9 @@ export default function Home() {
 
       {/* Projects */}
       <ProjectGrid />
+
+      {/* Photo trail showcase */}
+      <PhotoTrail />
 
       {/* Certifications */}
       <Certifications />

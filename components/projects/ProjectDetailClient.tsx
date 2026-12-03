@@ -5,6 +5,7 @@ import ImageLightbox from "@/components/ui/ImageLightbox";
 import RichText from "@/components/ui/RichText";
 import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/ui/Footer";
+import AmbientBackground from "@/components/fx/AmbientBackground";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ExternalLink, Github, Layers, User } from "lucide-react";
@@ -26,7 +27,8 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
     };
 
     return (
-        <main className="min-h-screen bg-black">
+        <main className="relative isolate min-h-screen">
+            <AmbientBackground variant="short" />
             <Navbar />
 
             <ImageLightbox

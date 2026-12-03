@@ -9,7 +9,7 @@
   }
 
   body {
-    @apply bg-black text-white;
+    @apply bg-[#050505] text-white;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
@@ -63,6 +63,138 @@ html {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ------------------------------------------------------------------
+ * Liquid glass surfaces
+ * Elements marked [data-liquid-glass] get a frosted CSS look by default.
+ * When liquidGL initialises (WebGPU/WebGL), LiquidGlassManager adds
+ * html.lg-on and [data-lg-active]; the element then turns transparent so
+ * the refracting canvas rendered behind it shows through.
+ * ------------------------------------------------------------------ */
+@layer components {
+  /* in the components layer so utilities (absolute, z-*) can override it */
+  .glass-surface {
+    position: relative;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 10px 40px -10px rgba(0, 0, 0, 0.6);
+    transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+}
+
+html.lg-on .glass-surface[data-lg-active] {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: none;
+}
+
+/* Content inside a lens must sit above the glass canvas */
+.glass-content {
+  position: relative;
+  z-index: 3;
+}
+
+/* ------------------------------------------------------------------
+ * Flashlight cards: a soft light that follows the cursor (GlassCard)
+ * ------------------------------------------------------------------ */
+.flashlight {
+  --mx: 50%;
+  --my: 50%;
+  --light: 0;
+}
+
+.flashlight::before,
+.flashlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--light);
+  transition: opacity 0.3s ease;
+}
+
+/* inner glow */
+.flashlight::before {
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(168, 85, 247, 0.12), transparent 45%);
+}
+
+/* lit border */
+.flashlight::after {
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--mx) var(--my), rgba(196, 181, 253, 0.6), transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 60s linear infinite;
+}
+
+@keyframes shard-fall {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+@keyframes crack-in {
+  0% {
+    opacity: 0;
+  }
+
+  40%,
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.shatter-cracks {
+  opacity: 0;
+  animation: crack-in 1s ease-out 0.3s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* no falling glass: just show the content */
+  .shatter {
+    display: none;
+  }
+
+  .animate-marquee,
+  .animate-shimmer {
+    animation: none;
+  }
 }
 
 /* Remove default focus outline and add custom */

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink, Github } from "lucide-react";
 import GlassCard from "../ui/GlassCard";
+import FollowLabel from "../fx/FollowLabel";
 
 interface ProjectCardProps {
     id: string;
@@ -36,15 +37,18 @@ export default function ProjectCard({
         >
             <GlassCard className="overflow-hidden h-full flex flex-col" hover>
                 {/* Project Image */}
-                <Link href={`/projects/${id}`} className="relative aspect-video overflow-hidden">
-                    <Image
-                        src={mainImage}
-                        alt={title}
-                        fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </Link>
+                <FollowLabel label="View case study" className="overflow-hidden rounded-t-2xl">
+                    <Link href={`/projects/${id}`} className="relative block aspect-video overflow-hidden">
+                        <Image
+                            src={mainImage}
+                            alt={title}
+                            fill
+                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    </Link>
+                </FollowLabel>
 
                 {/* Content */}
                 <div className="p-6 flex-1 flex flex-col">

@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Home, User, Briefcase, Code, FolderOpen, Mail } from "lucide-react";
 import { useState, useEffect } from "react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 const navItems = [
     { icon: Home, label: "Home", href: "#home" },
@@ -16,50 +16,47 @@ const navItems = [
 
 export default function VerticalNav() {
     const [activeSection, setActiveSection] = useState("home");
+    const router = useRouter();
 
     useEffect(() => {
         const handleScroll = () => {
-            const sections = navItems.map(item => item.href.substring(1));
-            const scrollPosition = window.scrollY + 100;
+            const scrollPosition = window.scrollY + window.innerHeight / 3;
 
-            for (const section of sections) {
-                const element = document.getElementById(section);
+            for (const item of navItems) {
+                if (item.isRoute) continue;
+                const element = document.getElementById(item.href.substring(1));
                 if (element) {
                     const { offsetTop, offsetHeight } = element;
                     if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-                        setActiveSection(section);
+                        setActiveSection(item.href.substring(1));
                         break;
                     }
                 }
             }
         };
 
-        window.addEventListener("scroll", handleScroll);
+        handleScroll();
+        window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
     const handleClick = (href: string, isRoute?: boolean) => {
         if (isRoute) {
-            window.location.href = href;
+            router.push(href);
         } else {
-            const element = document.getElementById(href.substring(1));
-            if (element) {
-                element.scrollIntoView({ behavior: "smooth" });
-            }
+            document.getElementById(href.substring(1))?.scrollIntoView({ behavior: "smooth" });
         }
     };
 
     return (
         <>
-            {/* Desktop Vertical Navigation */}
-            <motion.nav
-                initial={{ x: -100, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                transition={{ duration: 0.5 }}
+            {/* Desktop dock (fixed anchor for the liquid glass canvas) */}
+            <nav
                 className="fixed left-6 top-1/2 -translate-y-1/2 z-50 hidden md:block"
+                aria-label="Sections"
             >
-                <div className="bg-[#0A0A0A]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-3 shadow-2xl">
-                    <div className="flex flex-col gap-3">
+                <div data-liquid-glass className="glass-surface z-50 rounded-[28px] p-2.5">
+                    <div className="glass-content flex flex-col gap-2">
                         {navItems.map((item) => {
                             const Icon = item.icon;
                             const isActive = activeSection === item.href.substring(1);
@@ -68,56 +65,58 @@ export default function VerticalNav() {
                                 <motion.button
                                     key={item.href}
                                     onClick={() => handleClick(item.href, item.isRoute)}
-                                    className={`group relative w-12 h-12 rounded-xl flex items-center justify-center transition-all ${isActive
-                                        ? "bg-gradient-to-r from-purple-500 to-blue-500 shadow-lg shadow-purple-500/50"
-                                        : "bg-white/5 hover:bg-white/10"
+                                    aria-label={item.label}
+                                    aria-current={isActive ? "true" : undefined}
+                                    className={`group relative w-11 h-11 rounded-2xl flex items-center justify-center transition-colors ${isActive
+                                        ? "bg-gradient-to-br from-purple-500 to-blue-500 shadow-lg shadow-purple-500/40"
+                                        : "hover:bg-white/10"
                                         }`}
-                                    whileHover={{ scale: 1.1 }}
+                                    whileHover={{ scale: 1.08 }}
                                     whileTap={{ scale: 0.95 }}
                                 >
                                     <Icon
-                                        size={20}
-                                        className={isActive ? "text-white" : "text-gray-400 group-hover:text-white"}
+                                        size={19}
+                                        className={isActive ? "text-white" : "text-gray-300 group-hover:text-white"}
                                     />
 
                                     {/* Tooltip */}
-                                    <div className="absolute left-full ml-4 px-3 py-2 bg-black/90 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-white/10">
+                                    <span className="absolute left-full ml-4 px-3 py-1.5 bg-black/90 text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-white/10">
                                         {item.label}
-                                        <div className="absolute right-full top-1/2 -translate-y-1/2 border-4 border-transparent border-r-black/90" />
-                                    </div>
+                                    </span>
                                 </motion.button>
                             );
                         })}
                     </div>
                 </div>
-            </motion.nav>
+            </nav>
 
-            {/* Mobile Bottom Navigation */}
-            <motion.nav
-                initial={{ y: 100, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5 }}
-                className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-[#0A0A0A]/95 backdrop-blur-xl border-t border-white/10"
+            {/* Mobile bottom tab bar */}
+            <nav
+                className="fixed bottom-3 inset-x-3 z-50 md:hidden"
+                aria-label="Sections"
             >
-                <div className="flex justify-around items-center px-4 py-3">
-                    {navItems.map((item) => {
-                        const Icon = item.icon;
-                        const isActive = activeSection === item.href.substring(1);
+                <div data-liquid-glass className="glass-surface z-50 rounded-3xl">
+                    <div className="glass-content flex justify-around items-center px-2 py-2">
+                        {navItems.map((item) => {
+                            const Icon = item.icon;
+                            const isActive = activeSection === item.href.substring(1);
 
-                        return (
-                            <button
-                                key={item.href}
-                                onClick={() => handleClick(item.href, item.isRoute)}
-                                className={`flex flex-col items-center gap-1 transition-all ${isActive ? "text-blue-400" : "text-gray-400"
-                                    }`}
-                            >
-                                <Icon size={20} />
-                                <span className="text-xs">{item.label}</span>
-                            </button>
-                        );
-                    })}
+                            return (
+                                <button
+                                    key={item.href}
+                                    onClick={() => handleClick(item.href, item.isRoute)}
+                                    aria-current={isActive ? "true" : undefined}
+                                    className={`flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-2xl min-w-[48px] transition-colors ${isActive ? "text-white bg-white/10" : "text-gray-400"
+                                        }`}
+                                >
+                                    <Icon size={19} />
+                                    <span className="text-[10px] leading-tight">{item.label}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
                 </div>
-            </motion.nav>
+            </nav>
         </>
     );
 }

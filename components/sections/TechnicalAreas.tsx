@@ -71,7 +71,7 @@ const colorMap: Record<string, { icon: string; gradient: string }> = {
 
 export default function TechnicalAreas() {
     return (
-        <section className="py-24 bg-black" id="technical-areas">
+        <section className="py-24" id="technical-areas">
             <div className="container mx-auto px-6">
                 <div className="max-w-6xl mx-auto">
                     {/* Section Header */}
